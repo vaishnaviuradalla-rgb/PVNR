@@ -1,0 +1,658 @@
+﻿@using PVNR_VETERINARY.Models.WebOptions
+@model WebOptionsViewModel
+
+@{
+    ViewData["Title"] = "Web Options Entry";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<style>
+
+    .form-check-label {
+        line-height: 1.7;
+        font-size: 15px;
+    }
+
+    #declarationCheck {
+        transform: scale(1.2);
+        margin-top: 4px;
+    }
+
+</style>
+
+<div class="container-fluid mt-4">
+
+    <!-- ========================= -->
+    <!-- Candidate Details -->
+    <!-- ========================= -->
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Candidate Details</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <label class="fw-bold">Candidate's Name</label>
+                    <input class="form-control"
+                           value="@Model.CandidateDetails?.CAND_NAME"
+                           readonly />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="fw-bold">TG EAPCET Hall Ticket No.</label>
+                    <input class="form-control"
+                           id="hallTicket" value="@Model.CandidateDetails?.EAPCET_HALL_TIC_NO"
+                           readonly />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="fw-bold">Applied For</label>
+                    <input class="form-control"
+                           value="@Model.CandidateDetails?.APPLIED_FOR"
+                           readonly />
+                </div>
+                <div class="col-md-3">
+                    <label class="fw-bold">Father's Name</label>
+                    <input class="form-control"
+                           value="@Model.CandidateDetails?.FATHER_NAME"
+                           readonly />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="fw-bold">DOB</label>
+                    <input class="form-control"
+                           id="dob" value="@Model.CandidateDetails?.DOB"
+                           readonly />
+                </div>
+
+
+
+                <div class="col-md-3">
+                    <label class="fw-bold">Gender</label>
+                    <input class="form-control"
+                           value="@Model.CandidateDetails?.GENDER"
+                           readonly />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="fw-bold">Caste</label>
+                    <input class="form-control"
+                           value="@(Model.CandidateDetails?.CATEGORY_NAME == "OC"
+                                                                      ? $"OC (EWS: {(Model.CandidateDetails?.EWS == 1 ? "Yes" : "No")})"
+                                                                      : Model.CandidateDetails?.CATEGORY_NAME)"
+                           readonly />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="fw-bold">Farmers Quota</label>
+                    <input class="form-control"
+                           value="@(Model.CandidateDetails?.FARMER_QUOTA == 1 ? "Yes" : "No")"
+                           readonly />
+                </div>
+                <div class="col-md-3">
+                    <label class="fw-bold">CAP</label>
+                    <input class="form-control"
+                           value="@(Model.CandidateDetails?.CAP == 1 ? "Yes" : "No")"
+                           readonly />
+                </div>
+                <div class="col-md-3">
+                    <label class="fw-bold">NCC</label>
+                    <input class="form-control"
+                           value="@(Model.CandidateDetails?.NCC == 1 ? "Yes" : "No")"
+                           readonly />
+                </div>
+                <div class="col-md-3">
+                    <label class="fw-bold">SPORTS</label>
+                    <input class="form-control"
+                           value="@(Model.CandidateDetails?.SP_GAMES == 1 ? "Yes" : "No")"
+                           readonly />
+                </div>
+                <div class="col-md-3">
+                    <label class="fw-bold">PH</label>
+                    <input class="form-control"
+                           value="@(Model.CandidateDetails?.PH == 1 ? "Yes" : "No")"
+                           readonly />
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- Web Options -->
+    <!-- ========================= -->
+
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-primary text-white d-flex justify-content-between">
+
+            <h4 class="mb-0">Web Options Entry</h4>
+
+            <span class="badge bg-light text-dark fs-6">
+                Selected Options : <span id="count">@(Model.SelectedColleges?.Count ?? 0)</span>
+
+            </span>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <!-- ===================== -->
+                <!-- AVAILABLE COLLEGES -->
+                <!-- ===================== -->
+
+                <div class="col-md-6">
+
+                    <h5 class="mb-3">Available Colleges</h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-hover"
+                               id="availableTable">
+
+                            <thead class="table-dark">
+
+                                <tr>
+                                    <th width="70">Add</th>
+                                    <th>Course</th>
+                                    <th>College</th>
+                                    <th>University</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var college in Model.AvailableColleges)
+                                {
+                                        if (!(Model.SelectedColleges?.Any(x =>
+                                        x.COLLEGE_CODE == college.COLLEGE_CODE &&
+                                        x.COURSE_CODE == college.COURSE_CODE) ?? false))
+                                    {
+                                        
+                                        <tr data-college="@college.COLLEGE_CODE"
+                                            data-course="@college.COURSE_CODE">
+
+                                            <td>
+                                                <button class="btn btn-success btn-sm addBtn">
+                                                    <i class="bi bi-plus-circle"></i>
+                                                </button>
+                                            </td>
+
+                                            <td>@college.COURSE_NAME</td>
+                                            <td>@college.COLLEGE_NAME</td>
+                                            <td>@college.UNIVERSITY_NAME</td>
+
+                                        </tr>
+                                    }
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ===================== -->
+                <!-- SELECTED OPTIONS -->
+                <!-- ===================== -->
+
+                <div class="col-md-6">
+
+                    <h5 class="mb-3">Selected Options</h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-striped"
+                               id="selectedTable">
+
+                            <thead class="table-dark">
+
+                                <tr>
+                                    <th width="50">Priority</th>
+                                    <th>Course</th>
+                                    <th>College</th>
+                                    <th>University</th>
+                                    <th width="70">Up</th>
+                                    <th width="70">Down</th>
+                                    <th width="70">Remove</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                @if (Model.SelectedColleges != null && Model.SelectedColleges.Any())
+{
+
+                                @foreach (var selected in Model.SelectedColleges.OrderBy(x => x.PREFERENCE))
+                                {
+                                    
+                                        var college = Model.AvailableColleges
+                                        .FirstOrDefault(c => c.COLLEGE_CODE == selected.COLLEGE_CODE
+                                        && c.COURSE_CODE == selected.COURSE_CODE);
+
+
+
+                                    if (college != null)
+                                    {
+                                            <tr data-college="@college.COLLEGE_CODE"
+                                                data-course="@college.COURSE_CODE">
+
+                                            <td>@selected.PREFERENCE</td>
+
+                                            <td>@college.COURSE_NAME</td>
+
+                                            <td>@college.COLLEGE_NAME</td>
+
+                                            <td>@college.UNIVERSITY_NAME</td>
+
+                                                <td>
+                                                    <button class="btn btn-primary btn-sm upBtn">
+                                                        <i class="bi bi-arrow-up"></i>
+                                                    </button>
+                                                </td>
+
+                                                <td>
+                                                    <button class="btn btn-primary btn-sm downBtn">
+                                                        <i class="bi bi-arrow-down"></i>
+                                                    </button>
+                                                </td>
+
+                                                <td>
+                                                    <button class="btn btn-danger btn-sm removeBtn">
+                                                        <i class="bi bi-x-circle"></i>
+                                                    </button>
+                                                </td>
+
+                                        </tr>
+                                    }
+                                }
+                            }
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            @* <div class="text-center mt-4">
+
+                <button class="btn btn-warning me-3"
+                        onclick="saveOptions()">
+                    Save Options
+                </button>
+
+                <button class="btn btn-danger"
+                        onclick="freezeOptions()">
+                    Freeze Options
+                </button>
+
+            </div> *@
+
+            <div class="card border-warning shadow-sm mt-4">
+
+                <div class="card-body">
+
+                    <div class="form-check">
+
+                        <input class="form-check-input"
+                               type="checkbox"
+                               id="declarationCheck" />
+
+                        <label class="form-check-label fw-semibold"
+                               for="declarationCheck">
+                            I understand that the web options and order of priority once submitted (by clicking on the freeze options button), cannot be changed. I also agree to abide by the rules, regulations, and allotment procedures prescribed by the concerned authority.
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="alert alert-info mt-4">
+                <h6 class="fw-bold mb-2">Important Instructions</h6>
+
+                <p class="mb-2">
+                    <strong>Save Options:</strong>
+                    You can modify and save your web options multiple times until the
+                    <strong>"Freeze"</strong> button is clicked. If you do not manually freeze
+                    your options by the deadline, your last saved options will be frozen automatically.
+                </p>
+
+                <p class="mb-0">
+                    <strong>Freeze Options:</strong>
+                    Once the <strong>"Freeze"</strong> button is clicked, your web options cannot be changed.
+                </p>
+            </div>
+
+
+            <div class="text-center mt-4">
+
+                <button type="button"
+                        class="btn btn-warning btn-lg me-3 px-4 shadow-sm"
+                        onclick="saveOptions()">
+
+                    <i class="bi bi-save me-1"></i>
+                    SAVE OPTIONS
+
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger btn-lg px-4 shadow-sm"
+                        onclick="freezeOptions()">
+
+                    <i class="bi bi-lock-fill me-1"></i>
+                    FREEZE OPTIONS
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const maxOptions = @(Model.AvailableColleges?.Count() ?? 0);
+
+    function updatePriority()
+    {
+        let rows = document.querySelectorAll("#selectedTable tbody tr");
+
+        rows.forEach((row,index)=>{
+
+            row.cells[0].innerText = index + 1;
+
+            let up = row.querySelector(".upBtn");
+            let down = row.querySelector(".downBtn");
+
+            up.disabled = index === 0;
+            down.disabled = index === rows.length-1;
+
+        });
+
+        document.getElementById("count").innerText = rows.length;
+    }
+
+        function getSelectedOptions()
+    {
+        let rows = document.querySelectorAll("#selectedTable tbody tr");
+
+        let options = [];
+
+        rows.forEach((row,index)=>{
+
+               options.push({
+        priority: index + 1,
+        collegeCode: row.dataset.college,
+        courseCode: row.dataset.course
+    });
+
+        });
+
+        return options;
+    }
+
+               function saveOptions()
+    {
+        let options = getSelectedOptions();
+        if(options.length === 0)
+    {
+        toastr.warning("Please select options before saving");
+        return;
+    }
+    let isChecked = document.getElementById("declarationCheck").checked;
+
+    if (!isChecked)
+    {
+        toastr.warning("Please accept the declaration before saving options");
+        return;
+    }
+        fetch('../WebOptions/SaveOptions',{
+        method:'POST',
+        headers:{
+            'Content-Type':'application/json'
+        },
+        body: JSON.stringify(options)
+    })
+    .then(res=>res.json())
+    .then(data=>{
+
+        if(data.success)
+            toastr.success(data.message);
+        else
+            toastr.error(data.message);
+
+    })
+    .catch(()=>{
+        toastr.error("Server error occurred");
+    });
+    }
+
+
+        function freezeOptions()
+    {
+        let options = getSelectedOptions();
+
+            if(options.length === 0)
+    {
+        toastr.warning("Please select options before freezing");
+        return;
+    }
+    let isChecked = document.getElementById("declarationCheck").checked;
+
+    if (!isChecked)
+    {
+        toastr.warning("Please accept the declaration before freezing options");
+        return;
+    }
+
+        if(!confirm("After freezing you cannot modify options. Continue?"))
+            return;
+
+        fetch('../WebOptions/FreezeOptions',
+        {
+            method:'POST',
+            headers:{
+                'Content-Type':'application/json'
+            },
+            body: JSON.stringify(options)
+        })
+        .then(res=>res.json())
+                .then(data=>{
+
+        if(data.success)
+    {
+
+        toastr.success(data.message);
+
+        let hallTicket = document.getElementById("hallTicket").value;
+        let dob = document.getElementById("dob").value;
+
+        setTimeout(function(){
+
+            window.location.href =
+            "../WebOptions/PrintWebOptions?hallTicket=" + hallTicket + "&dob=" + dob;
+
+        },3000);
+    }
+        else
+        {
+            toastr.error(data.message);
+        }
+            
+
+    })
+    .catch(()=>{
+        toastr.error("Server error occurred");
+    });
+    }
+
+
+    document.addEventListener("click",function(e){
+
+            const addBtn = e.target.closest(".addBtn");
+    const removeBtn = e.target.closest(".removeBtn");
+    const upBtn = e.target.closest(".upBtn");
+    const downBtn = e.target.closest(".downBtn");
+
+        // ADD COLLEGE
+        if(addBtn)
+        {
+            let selectedCount = document.querySelectorAll("#selectedTable tbody tr").length;
+
+            if(selectedCount >= maxOptions)
+            {
+                toastr.warning("Maximum options reached");
+                return;
+            }
+
+              
+
+            let row = e.target.closest("tr");
+              // let code = row.dataset.code;
+                  let collegeCode = row.dataset.college;
+    let courseCode = row.dataset.course;
+
+        if(document.querySelector(`#selectedTable tr[data-college="${collegeCode}"][data-course="${courseCode}"]`))
+    {
+        toastr.warning("Already selected");
+        return;
+    }
+
+
+            let course = row.cells[1].innerText;
+            let college = row.cells[2].innerText;
+            let university = row.cells[3].innerText;
+
+            let newRow = document.createElement("tr");
+
+                newRow.dataset.college = collegeCode;
+    newRow.dataset.course = courseCode;
+
+            newRow.innerHTML = `
+                <td></td>
+                <td>${course}</td>
+                <td>${college}</td>
+                <td>${university}</td>
+                <td>
+                                                    <button class="btn btn-primary btn-sm upBtn">
+                                                        <i class="bi bi-arrow-up"></i>
+                                                    </button>
+                                                </td>
+
+                                                <td>
+                                                    <button class="btn btn-primary btn-sm downBtn">
+                                                        <i class="bi bi-arrow-down"></i>
+                                                    </button>
+                                                </td>
+
+                                                <td>
+                                                    <button class="btn btn-danger btn-sm removeBtn">
+                                                        <i class="bi bi-x-circle"></i>
+                                                    </button>
+                                                </td>
+            `;
+
+            document.querySelector("#selectedTable tbody").appendChild(newRow);
+
+            row.remove();
+
+            updatePriority();
+        }
+
+
+        // REMOVE COLLEGE
+        if(removeBtn)
+        {
+            let row = e.target.closest("tr");
+                let collegeCode = row.dataset.college;
+    let courseCode = row.dataset.course;
+
+
+            let course = row.cells[1].innerText;
+            let college = row.cells[2].innerText;
+            let university = row.cells[3].innerText;
+
+            let newRow = document.createElement("tr");
+
+                newRow.dataset.college = collegeCode;
+    newRow.dataset.course = courseCode;
+
+            newRow.innerHTML = `
+            <td>
+                                                <button class="btn btn-success btn-sm addBtn">
+                                                    <i class="bi bi-plus-circle"></i>
+                                                </button>
+                                            </td>
+                <td>${course}</td>
+                <td>${college}</td>
+                <td>${university}</td>
+            `;
+
+            document.querySelector("#availableTable tbody").appendChild(newRow);
+
+            row.remove();
+
+            updatePriority();
+        }
+
+
+        // MOVE UP
+        // if(e.target.classList.contains("upBtn"))
+         if(upBtn)
+        {
+            let row = e.target.closest("tr");
+            let prev = row.previousElementSibling;
+
+            if(prev)
+            row.parentNode.insertBefore(row,prev);
+
+            updatePriority();
+        }
+
+
+        // MOVE DOWN
+        // if(e.target.classList.contains("downBtn"))
+         if(downBtn)
+        {
+            let row = e.target.closest("tr");
+            let next = row.nextElementSibling;
+
+            if(next)
+            row.parentNode.insertBefore(next,row);
+
+            updatePriority();
+        }
+
+    });
+
+    updatePriority();
+
+</script>

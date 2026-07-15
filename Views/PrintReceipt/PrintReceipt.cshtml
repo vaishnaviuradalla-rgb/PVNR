@@ -1,0 +1,178 @@
+﻿@using PVNR_VETERINARY.Models
+@model PrintReceiptViewModel
+@{
+    ViewBag.title = "Print Page";
+}
+<style>
+    .receipt-card {
+        max-width: 1000px; /*  fixes cramped look */
+        border-radius: 12px;
+    }
+
+    .form-label {
+        white-space: nowrap; /* prevents label breaking */
+    }
+
+    .text-success {
+        --bs-text-opacity: 1;
+        color: rgb(63 81 181) !important;
+    }
+
+    .btn-search {
+        height: 48px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+
+    .details-card .card-header {
+        /* background: #198754; */
+        background: linear-gradient(135deg, #0d6efd, #084298);
+        font-size: 20px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #0d6efd, #084298);
+    }
+
+    .custom-input[readonly] {
+        background: #f8f9fa;
+        cursor: pointer;
+    }
+
+    .custom-input {
+        height: 48px;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+        .custom-input:focus {
+            box-shadow: 0 0 8px rgba(13,110,253,.25);
+            border-color: #0d6efd;
+        }
+
+    .payment-card-main {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+</style>
+<div class="container mt-4">
+
+    <div class="card shadow-lg border-0 payment-card-main">
+
+        <div class="card-header text-white text-center py-3">
+            <h4 class="mb-0">@* 🧾 *@ Print Payment Receipt</h4>
+        </div>
+
+        <div class="card-body p-4">
+
+            <!-- Search Row -->
+            <div class="row align-items-end g-3">
+
+                <!-- Hallticket -->
+                <div class="col-lg-4 col-md-6">
+                    <label class="form-label fw-semibold">
+                        Payment Reference ID <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" id="paymentRefNumber" value="@ViewBag.PaymentRefId" class="form-control custom-input" maxlength="12" placeholder="Enter Payment Reference ID" />
+                </div>
+
+                <div class="col-lg-2 col-md-12">
+                    <button class="btn btn-primary w-100 btn-search" onclick="getDetails()">
+                        @* 🔍  *@ <i class="fas fa-search"></i> Get Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@* Prevent Enter Key Issue  *@
+<script>
+        $("#paymentRefNumber").keypress(function (e) {
+        if (e.which == 13) {
+            e.preventDefault();
+            getDetails();
+        }
+    });
+</script>
+
+<script>
+        function getDetails() {
+
+        var refId = $("#paymentRefNumber").val().trim();
+
+        //  Validation
+        if (!refId) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Validation',
+                text: 'Please enter Payment Reference ID'
+            });
+            return;
+        }
+
+        //  SHOW SWEETALERT LOADER
+        Swal.fire({
+            title: 'Please wait...',
+            text: 'Fetching details...',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        $.ajax({
+            url: '@Url.Action("ValidateAndRedirect", "PrintReceipt")',
+            type: 'POST',
+            data: { paymentRefNumber: refId },
+
+            success: function (res) {
+
+                //  CLOSE LOADER
+                Swal.close();
+
+                if (res.success) {
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: 'Redirecting...',
+                        timer: 1200,
+                        showConfirmButton: false
+                    }).then(() => {
+                        window.location.href = res.redirectUrl;
+                    });
+
+                } else {
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: res.message
+                    });
+                }
+            },
+
+            error: function () {
+
+                Swal.close();
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Server Error',
+                    text: 'Something went wrong'
+                });
+            }
+        });
+    }
+</script>

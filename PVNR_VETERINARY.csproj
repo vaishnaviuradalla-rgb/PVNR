@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Remove="Views\Admission\Admission.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Views\Home\HomePage.cshtml~RFb1e8917c.TMP" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.72" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.1" />
+    <PackageReference Include="Microsoft.IdentityModel.Protocols" Version="8.18.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.18.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.18.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.ServiceModel.Http" Version="8.*" />
+    <PackageReference Include="System.ServiceModel.NetTcp" Version="8.*" />
+    <PackageReference Include="System.ServiceModel.Primitives" Version="8.*" />
+  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.0"></PackageReference>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.0"></PackageReference>
+		<PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+		<PackageReference Include="closedxml" Version="0.105.0" />
+		<PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
+		<PackageReference Include="Serilog.Extensions.Logging" Version="9.0.1"></PackageReference>
+		<PackageReference Include="Serilog.Sinks.Seq" Version="9.0.0"></PackageReference>
+		<PackageReference Include="Serilog.AspNetCore" Version="9.0.0"></PackageReference>
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Filters\" />
+	  <Folder Include="wwwroot\Files\" />
+	</ItemGroup>
+</Project>

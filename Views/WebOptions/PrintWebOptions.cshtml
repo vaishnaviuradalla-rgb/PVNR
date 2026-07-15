@@ -1,0 +1,606 @@
+﻿@using PVNR_VETERINARY.Models.WebOptions
+@model WebOptionsViewModel
+
+@{
+    ViewData["Title"] = "Print Web Options";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<div id="printArea">
+    <div class="a4-page">
+
+        <!-- HEADER -->
+
+        <div class="application-box">
+
+            <div class="header">
+                <img src="~/images/tsvu header.png" style="width:-webkit-fill-available;" />
+            </div>
+
+            <!-- ========================= -->
+            <!-- CANDIDATE DETAILS -->
+            <!-- ========================= -->
+
+            <div class="section-title">
+                CANDIDATE DETAILS
+            </div>
+
+            <table class="details-table">
+
+                <tr>
+
+                    <td class="label">Candidate's Name</td>
+                    <td class="colon">:</td>
+                    <td class="value">
+                        @Model.CandidateDetails?.CAND_NAME
+                    </td>
+
+                    <td class="label">TG EAPCET Hall Ticket No.</td>
+                    <td class="colon">:</td>
+                    <td class="value">
+                        @Model.CandidateDetails?.EAPCET_HALL_TIC_NO
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td class="label">Applied For</td>
+                    <td class="colon">:</td>
+                    <td class="value">
+                        @Model.CandidateDetails?.APPLIED_FOR
+                    </td>
+
+                    <td class="label">Father's Name</td>
+                    <td class="colon">:</td>
+                    <td class="value">
+                        @Model.CandidateDetails?.FATHER_NAME
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td class="label">Date of Birth</td>
+                    <td class="colon">:</td>
+                    <td class="value">
+                        @Model.CandidateDetails?.DOB
+                    </td>
+
+                    <td class="label">Gender</td>
+                    <td class="colon">:</td>
+                    <td class="value">
+                        @Model.CandidateDetails?.GENDER
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td class="label">Category</td>
+                    <td class="colon">:</td>
+
+                    <td class="value">
+
+                        @(Model.CandidateDetails?.CATEGORY_NAME == "OC"
+                                                ? $"OC (EWS : {(Model.CandidateDetails?.EWS == 1 ? "Yes" : "No")})"
+                                                : Model.CandidateDetails?.CATEGORY_NAME)
+
+                    </td>
+
+                    <td class="label">Farmer Quota</td>
+                    <td class="colon">:</td>
+
+                    <td class="value">
+                        @(Model.CandidateDetails?.FARMER_QUOTA == 1 ? "Yes" : "No")
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td class="label">CAP</td>
+                    <td class="colon">:</td>
+
+                    <td class="value">
+                        @(Model.CandidateDetails?.CAP == 1 ? "Yes" : "No")
+                    </td>
+
+                    <td class="label">NCC</td>
+                    <td class="colon">:</td>
+
+                    <td class="value">
+                        @(Model.CandidateDetails?.NCC == 1 ? "Yes" : "No")
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td class="label">Sports</td>
+                    <td class="colon">:</td>
+
+                    <td class="value">
+                        @(Model.CandidateDetails?.SP_GAMES == 1 ? "Yes" : "No")
+                    </td>
+
+                    <td class="label">PH</td>
+                    <td class="colon">:</td>
+
+                    <td class="value">
+                        @(Model.CandidateDetails?.PH == 1 ? "Yes" : "No")
+                    </td>
+
+                </tr>
+
+            </table>
+
+            <!-- ========================= -->
+            <!-- WEB OPTIONS -->
+            <!-- ========================= -->
+
+            <div class="section-title">
+                WEB OPTIONS OPTED
+            </div>
+
+            <table class="edu-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th style="width:80px;">Option</th>
+
+                        <th>Discipline</th>
+
+                        <th>College</th>
+
+                        <th>University</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+
+
+                    @if (Model.SelectedColleges != null && Model.SelectedColleges.Any())
+                    {
+                        int i = 1;
+
+                        foreach (var selected in Model.SelectedColleges.OrderBy(x => x.PREFERENCE))
+                        {
+                            var college = Model.AvailableColleges
+                            .FirstOrDefault(c => c.COLLEGE_CODE == selected.COLLEGE_CODE
+                            && c.COURSE_CODE == selected.COURSE_CODE);
+
+                            if (college != null)
+                            {
+                                <tr>
+
+                                    <td>@i</td>
+
+                                    <td>@college.COURSE_NAME</td>
+
+                                    <td>@college.COLLEGE_NAME</td>
+
+                                    <td>@college.UNIVERSITY_NAME</td>
+
+                                </tr>
+
+                                i++;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="4" style="text-align:center;color:red;font-weight:bold;">
+                                No Web Options Found
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+            <!-- ========================= -->
+            <!-- DECLARATION -->
+            <!-- ========================= -->
+
+            <div class="section-title">
+                DECLARATION
+            </div>
+
+            <table class="details-table">
+
+                <tr>
+
+                    <td colspan="6" class="declaration-text">
+
+                        I understand that the web options and order of priority once submitted (by clicking on the freeze options button), cannot be changed. I also agree to abide by the rules, regulations, and allotment procedures prescribed by the concerned authority.
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+            <table class="details-table" style="margin-top:15px;">
+
+                <tr>
+
+                    <td class="label">
+                        Web Options Frozen Date
+                    </td>
+
+                    <td class="colon">:</td>
+
+                    <td class="value">
+                        @Model.CandidateDetails?.WEB_OPTIONS_FREEZED_DATE
+                    </td>
+
+                    <td class="label"></td>
+
+                    <td class="colon"></td>
+
+                    <td class="value"></td>
+
+                </tr>
+
+                <tr>
+
+                    <td class="label">
+                        Print Date
+                    </td>
+
+                    <td class="colon">:</td>
+
+                    <td class="value">
+                        @DateTime.Now.ToString("dd-MM-yyyy hh:mm tt")
+                    </td>
+
+                    <td class="label"></td>
+
+                    <td class="colon"></td>
+
+                    <td class="value"></td>
+
+                </tr>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="print-div no-print">
+
+    <button class="print-btn"
+            onclick="window.print()">
+
+        Print
+
+    </button>
+
+</div>
+
+
+@section Scripts {
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #fff;
+            border: 2px solid #222;
+            padding: 12mm;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f7;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #111827;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 20px auto;
+        }
+
+        .application-box {
+            background: #fff;
+            /* border: 2px solid #444; */
+            border: none !important;
+            /* padding: 18px; */
+        }
+
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1d4ed8;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-weight: bold;
+            padding: 8px 10px;
+            margin-top: 18px;
+            margin-bottom: 12px;
+            border-left: 4px solid #1d4ed8;
+            font-size: 15px;
+        }
+
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+            .details-table td {
+                padding: 7px 8px;
+                font-size: 13px;
+                border-bottom: 1px solid #e5e7eb;
+                vertical-align: top;
+            }
+
+        .label {
+            width: 18%;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .colon {
+            width: 2%;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .value {
+            width: 30%;
+            color: #374151;
+        }
+
+        .edu-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+            .edu-table th {
+                background: #2563eb;
+                color: #fff;
+                padding: 8px;
+                font-size: 13px;
+                border: 1px solid #d1d5db;
+                text-align: center;
+            }
+
+            .edu-table td {
+                border: 1px solid #d1d5db;
+                padding: 8px;
+                font-size: 13px;
+                text-align: center;
+            }
+
+            .edu-table tbody tr:nth-child(even) {
+                background: #f8fafc;
+            }
+
+        .declaration-text {
+            text-align: justify;
+            line-height: 1.8;
+            font-size: 14px;
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+
+        .print-div {
+            text-align: center;
+            margin: 25px 0 80px;
+        }
+
+        .print-btn {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+            .print-btn:hover {
+                background: #047857;
+            }
+
+        @@page {
+            size: A4;
+            margin: 8mm;
+        }
+
+
+        /*                 @@media print {
+
+            html,
+            body {
+
+                width: 210mm;
+                height: 297mm;
+
+                margin: 0;
+                padding: 0;
+
+                background: #dcdcdc;
+
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .no-print,
+            .navbar,
+            .sidebar,
+            .top-header,
+            .main-navbar,
+            header,
+            footer,
+            nav,
+            aside {
+                display: none !important;
+            }
+
+            body * {
+                visibility: hidden;
+            }
+
+            #printArea,
+            #printArea * {
+                visibility: visible;
+            }
+
+            #printArea {
+                position: absolute;
+                inset: 0;
+            }
+
+            .a4-page {
+
+                width: 210mm;
+                min-height: 297mm;
+
+                margin: 0;
+
+                background: white;
+
+                border: 2px solid #000;
+
+                padding: 12mm;
+
+                box-sizing: border-box;
+
+                page-break-after: always;
+            }
+
+            table,
+            tr,
+            td,
+            th {
+                page-break-inside: avoid;
+            }
+         }*/
+
+        @@media print {
+
+            @@page {
+                size: A4;
+                margin: 8mm;
+            }
+
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 16px !important;
+            }
+
+            .application-box {
+                font-size: 16px !important;
+            }
+
+            table {
+                font-size: 16px !important;
+            }
+
+            th {
+                font-size: 17px !important;
+                padding: 8px !important;
+            }
+
+            td {
+                font-size: 16px !important;
+                padding: 7px !important;
+            }
+
+            label {
+                font-size: 16px !important;
+                font-weight: bold;
+            }
+
+            input {
+                font-size: 16px !important;
+            }
+
+            .page-title {
+                font-size: 24px !important;
+            }
+
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+                background: #fff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .no-print,
+            .navbar,
+            .sidebar,
+            .top-header,
+            header,
+            footer,
+            nav,
+            aside {
+                display: none !important;
+            }
+
+            body * {
+                visibility: hidden;
+            }
+
+            #printArea,
+            #printArea * {
+                visibility: visible;
+            }
+
+            #printArea {
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .a4-page {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                border: none;
+                box-sizing: border-box;
+            }
+
+            table,
+            tr,
+            td,
+            th {
+                page-break-inside: avoid;
+            }
+        }
+
+}
+</style>
+

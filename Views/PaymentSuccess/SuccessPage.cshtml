@@ -1,0 +1,299 @@
+﻿@using PVNR_VETERINARY.Helpers;
+@model PVNR_VETERINARY.Models.PaymentGetbyPaymentIdDto
+
+@{
+    ViewBag.title = "Success Page";
+}
+<style>
+    body {
+        background: #f4f8f5;
+    }
+
+    .success-card {
+        max-width: 760px;
+        margin: 20px auto;
+        padding: 25px;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .success-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 30px;
+        background: #28a745;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+        color: #fff;    
+    }
+
+    .success-title {
+        text-align: center;
+        color: #198754;
+        font-size: 28px;
+        margin-top: 12px;
+        margin-top: 20px;
+    }
+
+    .success-subtitle {
+        text-align: center;
+        color: #666;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 5px;
+        border-top: 1px solid #eee;
+    }
+
+    .detail-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .detail-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        border-radius: 50%;
+        background: #eaf7ee;
+        color: #198754;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .detail-label {
+        font-size: 16px;
+        color: #444;
+    }
+
+    .detail-value {
+        font-size: 18px;
+        font-weight: 600;
+        color: #222;
+    }
+
+    .amount {
+        color: #198754;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .footer-box {
+        margin-top: 20px;
+        padding: 14px 16px;
+        border: 1px solid #cde8d5;
+        background: #f6fcf8;
+        border-radius: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .footer-text {
+        color: #198754;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .receipt-btn {
+        padding: 8px 18px;
+        font-size: 14px;
+        border: 1px solid #198754;
+        color: #198754;
+        border-radius: 8px;
+        background: #fff;
+        text-decoration: none;
+        
+    }
+
+    .home-btn {
+        width: 190px;
+        padding: 10px;
+        font-size: 17px;
+        margin-top: 20px;
+        display: block;
+        margin: 30px auto 0;
+        background: #28a745;
+        color: #fff;
+        text-align: center;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .home-btn:hover {
+            background: #218838;
+            color: #fff;
+        }
+
+    @@media(max - width:768px) {
+        .success-card
+
+    {
+        padding: 20px;
+    }
+
+    .success-title {
+        font-size: 30px;
+    }
+
+    .success-subtitle {
+        font-size: 16px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .detail-value {
+        font-size: 18px;
+    }
+
+    .amount {
+        font-size: 28px;
+    }
+
+    .footer-box {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    }
+</style>
+
+<div class="success-card">
+
+    <div class="success-icon">
+        <i class="fa fa-check"></i>
+    </div>
+
+    <div class="success-title">
+        Payment Successful!
+    </div>
+
+    <div class="success-subtitle">
+        Your payment has been completed successfully.
+    </div>
+
+    <div class="detail-row">
+        <div class="detail-left">
+            <div class="detail-icon">
+                <i class="fa fa-id-card"></i>
+            </div>
+
+            <div class="detail-label">
+                Payment Reference Id
+            </div>
+        </div>
+
+        <div class="detail-value text-success">
+            @Model.PaymentId
+        </div>
+    </div>
+
+    <div class="detail-row">
+        <div class="detail-left">
+            <div class="detail-icon">
+                <i class="fa fa-user"></i>
+            </div>
+
+            <div class="detail-label">
+                Candidate Name
+            </div>
+        </div>
+
+        <div class="detail-value">
+            @Model.CandidateName
+        </div>
+    </div>
+
+    <div class="detail-row">
+        <div class="detail-left">
+            <div class="detail-icon">
+                <i class="fa fa-ticket"></i>
+            </div>
+
+            <div class="detail-label">
+                Hall Ticket Number
+            </div>
+        </div>
+
+        <div class="detail-value">
+            @Model.HallTicketNo
+        </div>
+    </div>
+
+    <div class="detail-row">
+        <div class="detail-left">
+            <div class="detail-icon">
+                <i class="fa fa-hashtag"></i>
+            </div>
+
+            <div class="detail-label">
+                Payment Reference No
+            </div>
+        </div>
+
+        <div class="detail-value">
+            @Model.PaymentRefNo
+        </div>
+    </div>
+
+    <div class="detail-row">
+        <div class="detail-left">
+            <div class="detail-icon">
+                <i class="fa fa-inr"></i>
+            </div>
+
+            <div class="detail-label">
+                Total Amount
+            </div>
+        </div>
+
+        <div class="amount">
+            ₹ @Model.TotalAmount
+        </div>
+    </div>
+
+    <div class="footer-box">
+
+        <div>
+            <div class="footer-text">
+                Thank you! Your transaction is completed successfully.
+            </div>
+
+            <div class="text-muted">
+                Please save or download the receipt for future reference.
+            </div>
+        </div>
+
+
+        <a class="receipt-btn" asp-action="PrintReceipt" asp-controller="PrintReceipt"
+           asp-route-PaymentRefId="@Utility.Encrypt(Model.PaymentId)">
+            <i class="fa fa-download"></i> Download Receipt
+        </a>
+       @*  <a href="#" class="receipt-btn">
+            <i class="fa fa-download"></i> Download Receipt
+        </a>
+ *@
+    </div>
+
+    <a asp-controller="Home"asp-action="HomePage" class="home-btn">
+        <i class="fa fa-home"></i> Go to Home
+    </a>
+
+</div>

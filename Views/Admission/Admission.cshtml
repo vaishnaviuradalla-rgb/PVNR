@@ -1,0 +1,2085 @@
+﻿@model PVNR_VETERINARY.Models.AdmissionModel
+
+
+
+<link href="~/css/style.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<link href="~/css/flatpickr.min.css" rel="stylesheet" />
+<script src="~/js/flatpickr.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+@* @if (ViewBag.Error != null)
+{
+    <script>
+        alert('@ViewBag.Error');
+    </script>
+} *@
+@if (ViewBag.Error != null)
+{
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: '@ViewBag.Error'
+        });
+    </script>
+}
+@if (TempData["ValidationError"] != null)
+{
+    <script>
+        Swal.fire({
+            icon: 'warning',
+            title: 'Validation',
+            text: '@TempData["ValidationError"]'
+        });
+    </script>
+}
+@if (TempData["SuccessMessage"] != null)
+{
+    <script>
+        alert('@TempData["SuccessMessage"]');
+    </script>
+}
+<style>
+    body {
+        background: #f2f2f2;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .main-box {
+        width: 98%;
+        margin: 20px auto;
+        background: #e9e9e9;
+        padding: 15px 10px 30px 10px;
+        border: 1px solid #d5d5d5;
+    }
+
+    .title-bar {
+        background: linear-gradient(to bottom, #2f72c9, #1b8c82);
+        color: white;
+        text-align: center;
+        font-size: 18px;
+        padding: 10px;
+        font-weight: normal;
+    }
+
+    .form-row {
+        display: flex;
+        border: 1px solid #3d65d1;
+    }
+
+    .label-box {
+        width: 27%;
+        /* background: linear-gradient(to bottom, #2f72c9, #1b3d8c); */
+        color: black;
+        font-weight: bold;
+        padding: 16px;
+        font-size: 16px;
+        border-right: 1px solid #3d65d1;
+    }
+
+    .input-box {
+        width: 23%;
+        background: #d9d9ff;
+        padding: 10px;
+        border-right: 1px solid #3d65d1;
+    }
+
+        .input-box input {
+            width: 95%;
+            height: 35px;
+            border: 1px solid #999;
+            padding-left: 10px;
+            font-size: 16px;
+        }
+
+    .submit-box {
+        width: 15%;
+        background: #d9d9ff;
+        text-align: center;
+        padding-top: 7px;
+    }
+
+    .submit-btn {
+        background: #2f72c9;
+        color: white;
+        border: none;
+        padding: 10px 22px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        .submit-btn:hover {
+            background: #245fa8;
+        }
+
+    .note-text {
+        margin-top: 25px;
+        color: red;
+        font-size: 22px;
+    }
+
+    .star {
+        color: red;
+    }
+
+</style>
+<style>
+    .personal-box {
+        /*  width: 1210px; */
+        margin: auto;
+        background: #efefef;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .main-title {
+        font-size: 54px;
+        font-weight: normal;
+        margin: 10px 0 15px 0;
+        color: #222;
+    }
+
+    .tblDetails {
+        width: 1210px;
+        border-collapse: collapse;
+    }
+
+        .tblDetails td {
+            border: 1px solid;
+            padding: 10px 8px;
+            font-size: 16px;
+            vertical-align: middle;
+        }
+
+    .blue {
+        /*   background: linear-gradient(#3b82dc,#0c45a6); */
+        color: black;
+        font-weight: bold;
+        line-height: 28px;
+    }
+
+    .white {
+        background: #ececff;
+        color: #333;
+    }
+
+    .w200 {
+        width: 200px;
+    }
+
+    .w260 {
+        width: 260px;
+    }
+
+    .w150 {
+        width: 150px;
+    }
+
+    .w250 {
+        width: 250px;
+    }
+
+    .w120 {
+        width: 120px;
+    }
+
+    .photoBox {
+        width: 130px;
+        text-align: center;
+        background: #ececff;
+    }
+
+    .photo {
+        width: 88px;
+        height: 88px;
+        border: 1px solid #aaa;
+    }
+
+    .txtInput {
+        width: 95%;
+        height: 28px;
+        border: 1px solid #999;
+        padding-left: 8px;
+        font-size: 14px;
+    }
+
+    .ddl {
+        width: 100%;
+        height: 34px;
+        border: 1px solid #999;
+        font-size: 14px;
+        padding-left: 5px;
+    }
+</style>
+<style>
+    .upload-note-box {
+        color: red;
+        font-size: 18px;
+        font-weight: bold;
+        background-color: #ffe6e6;
+        padding: 10px;
+        border-radius: 5px;
+    }
+</style>
+<style>
+    .custom-form {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 20px;
+        background: #eef2ff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+    }
+
+    .field-group {
+        display: flex;
+        flex-direction: column;
+        width: 32%;
+    }
+
+    .blue-label {
+        font-weight: 600;
+        color: #003399;
+        margin-bottom: 8px;
+        font-size: 15px;
+    }
+
+        .blue-label span {
+            color: red;
+        }
+
+    .form-input {
+        height: 42px;
+        border: 1px solid #b0b0b0;
+        border-radius: 6px;
+        padding: 0 12px;
+        font-size: 15px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+        .form-input:focus {
+            border-color: #0056d6;
+            box-shadow: 0 0 5px rgba(0,86,214,0.3);
+        }
+
+    .btn-group {
+        width: 20%;
+    }
+
+    .submit-btn {
+        width: 100%;
+        height: 42px;
+        background: linear-gradient(to right, #0066ff, #0044cc);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .submit-btn:hover {
+            background: linear-gradient(to right, #0044cc, #003399);
+        }
+</style>
+<style>
+    /* Input Box */
+    .form-input {
+        width: 100%;
+        height: 42px;
+        border: 1px solid #cfcfcf;
+        border-radius: 8px;
+        padding: 0 12px;
+        font-size: 15px;
+        background: #ffffff;
+        color: #333;
+    }
+
+    /* Calendar Main */
+    .flatpickr-calendar {
+        border: none !important;
+        border-radius: 12px !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.18) !important;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Header */
+    .flatpickr-months {
+        background: linear-gradient(135deg, #1e3a8a, #2563eb, #0f766e);
+        color: #fff;
+    }
+
+    /* Month Text */
+    .flatpickr-current-month,
+    .flatpickr-current-month input.cur-year {
+        color: white !important;
+        font-weight: bold;
+    }
+
+    /* Prev Next Arrows */
+    .flatpickr-prev-month svg,
+    .flatpickr-next-month svg {
+        fill: #ccc !important;
+    }
+
+    /* Week Names */
+    .flatpickr-weekdays {
+        background: #f8fafc;
+    }
+
+    .flatpickr-weekday {
+        color: #0f766e !important;
+        font-weight: 600;
+    }
+
+    /* Normal Dates */
+    .flatpickr-day {
+        border-radius: 8px;
+        color: #333;
+    }
+
+        /* Hover */
+        .flatpickr-day:hover {
+            background: #dbeafe !important;
+            color: #1e3a8a !important;
+        }
+
+        /* Selected Date */
+        .flatpickr-day.selected,
+        .flatpickr-day.startRange,
+        .flatpickr-day.endRange {
+            background: linear-gradient(135deg, #2563eb, #0f766e) !important;
+            border: none !important;
+            color: white !important;
+        }
+
+        /* Today */
+        .flatpickr-day.today {
+            border: 1px solid #0f766e !important;
+        }
+
+        /* Disabled */
+        .flatpickr-day.flatpickr-disabled {
+            color: #ccc !important;
+        }
+    /* Month dropdown background */
+    .flatpickr-monthDropdown-months {
+        background: #ffffff !important;
+        color: #333 !important;
+        border: 1px solid #ccc !important;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+    /* Month options */
+    .flatpickr-monthDropdown-month {
+        background: #ffffff !important;
+        color: #333 !important;
+    }
+
+        /* Hover on month options */
+        .flatpickr-monthDropdown-month:hover {
+            background: #e6f0ff !important;
+            color: #0047cc !important;
+        }
+
+        /* Selected month */
+        .flatpickr-monthDropdown-month.selected {
+            background: #0f766e !important;
+            color: #fff !important;
+        }
+
+    /* Year input box */
+    .flatpickr-current-month input.cur-year {
+        background: transparent !important;
+        color: white !important;
+        font-weight: bold;
+    }
+</style>
+
+<div class="main-box">
+    <div class="personal-box">
+        <!-- Header -->
+        <div class="title-bar">
+            Admission into B.V.Sc & A.H of PVNRT Veterinary University(PVNRTVU)
+        </div>
+        <br />
+
+
+        <!-- Search Row -->
+
+        <form asp-action="GetCandidateAdmissionDetails" method="post" id="admissionForm" enctype="multipart/form-data">
+            @if (Model == null || !Model.IsDataFound)
+            {
+                <div class="form-row custom-form">
+
+                    <div class="field-group">
+                        <label class="blue-label">
+                            TG EAPCET Hall Ticket Number <span>*</span>
+                        </label>
+                        <input type="text" asp-for="EAPCET_HALL_TIC_NO" class="form-input" placeholder="Enter EAPCET HallTicket Number" />
+                    </div>
+
+                    <div class="field-group">
+                        <label class="blue-label">
+                            Date Of Birth <span>*</span>
+                        </label>
+                        @* <input type="text" asp-for="DOB" id="dob" class="form-input" placeholder="DD/MM/YYYY" /> *@
+                        <input asp-for="DOB"
+                               id="dob"
+                               class="form-control form-control-lg shadow-sm"
+                               placeholder="Select Date of Birth"
+                               autocomplete="off" readonly />
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="submit-btn">
+                            Get Details
+                        </button>
+                    </div>
+
+                </div>
+
+            }
+            @if (Model != null && !string.IsNullOrWhiteSpace(Model.CAND_NAME))
+            {
+                <input type="hidden" name="EAPCET_HALL_TIC_NO" value="@Model.EAPCET_HALL_TIC_NO" />
+                <input type="hidden" name="DOB" value="@Model.DOB" />
+                <div class="personal-box">
+
+                    @* <div class="title-bar">
+                Personal Details
+            </div> *@
+                    <label style="font-size:30px; font-weight:600; color:blue;">
+                        Personal Details
+                    </label>
+                    <br />
+                    <br />
+                    <div class="form-row">
+                        <table class="tblDetails">
+
+                            <tr>
+                                <td class="blue w200">Candidate's Name<span class="text-danger">*</span></td>
+                                <td class="white w260">@Model.CAND_NAME</td>
+
+                                <td class="blue w150">Date of Birth<span class="text-danger">*</span></td>
+                                <td class="white w250">@Model.DOB</td>
+
+                                <td class="blue w120">Aadhaar Card No.<span class="text-danger">*</span></td>
+                                <td class="white w150">@Model.AADHAR_NO</td>
+                                <td rowspan="2" class="photoBox">
+
+                                    @if (Model.PHOTO != null && Model.PHOTO.Length > 0)
+                                    {
+                                        var base64 = Convert.ToBase64String(Model.PHOTO);
+                                        var imgsrc = $"data:image/jpeg;base64,{base64}";
+
+                                        <img src="@imgsrc" class="photo" />
+                                    }
+                                    else
+                                    {
+                                        <img src="~/images/no-photo.png" class="photo" />
+                                    }
+
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="blue">Father's Name<span class="text-danger">*</span></td>
+                                <td class="white">@Model.FATHER_NAME</td>
+
+                                <td class="blue">Mother's Name<span class="text-danger">*</span></td>
+                                <td class="white">@Model.MOTHER_NAME</td>
+
+                                <td class="blue">Gender<span class="text-danger">*</span></td>
+                                <td class="white">@Model.GENDER</td>
+                            </tr>
+
+                            <tr>
+                                <td class="blue">Address<span class="text-danger">*</span></td>
+                                <td colspan="3" class="white">@Model.ADDRESS</td>
+
+                                @* <td class="blue">eMail</td>
+                        <td colspan="2" class="white">
+                            <input type="text" value="@Model.EMAIL" class="txtInput" />
+                        </td> *@
+                                <td class="blue">E-Mail Id<span class="text-danger">*</span></td>
+                                <td colspan="2" class="white">
+                                    <input asp-for="EMAIL" class="txtInput" />
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="blue">Minority<span class="text-danger">*</span></td>
+                                <td class="white">@Model.MINORITY</td>
+                                <td class="blue">Category<br />(Caste)<span class="text-danger">*</span></td>
+
+                                <td class="white">
+
+                                    <input type="hidden"
+                                           id="hdnCategory"
+                                           name="CATEGORY_NAME"
+                                           value="@Model?.CATEGORY_NAME" />
+
+                                    <input type="text"
+                                           id="txtCaste"
+                                           class="txtInput"
+                                           readonly
+                                           value="@Model?.CATEGORY_NAME" />
+
+                                    <select id="ddlCaste"
+                                            class="ddl"
+                                            style="display:none;">
+                                    </select>
+
+                                </td>
+
+                                <td colspan="3" style="border:none;background:#efefef;"></td>
+                            </tr>
+
+
+                            <!-- CASTE CERTIFICATE ROW -->
+                            <tr id="trCasteCertificate">
+
+                                <td class="blue">Caste Category From<span class="text-danger">*</span></td>
+
+                                <td class="white">
+                                    <select asp-for="CASTE_CATEGORY_TYPE" class="ddl">
+                                        <option value="">--Select--</option>
+                                        <option value="TG SEVA">TG SEVA</option>
+                                        <option value="MEESEVA">MEESEVA</option>
+                                        <option value="OTHERS">OTHERS</option>
+                                    </select>
+                                </td>
+                                
+                                <td class="blue">
+                                    Caste<br />
+                                    Certificate Number<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="white">
+                                    <input type="text" asp-for="CASTE_CERT_NO" class="txtInput" maxlength="17" />
+                                </td>
+
+                                <td colspan="3" style="border:none;background:#efefef;"></td>
+
+                                <td class="blue">
+                                    Upload Caste Certificate<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="white">
+
+                                    <input type="file" asp-for="CASTE_CERTIFICATE"
+                                           id="ewsFile"
+                                           name="ewsFile"
+                                           class="txtInput" />
+
+                                </td>
+
+                            </tr>
+
+
+
+                            <tr id="trEwsOption" style="display:none;">
+
+                                <td class="blue">
+                                    EWS<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="white">
+
+                                    <select asp-for="EWS"
+                                            id="ddlEws"
+                                            class="ddl">
+
+                                        <option value="YES">YES</option>
+
+                                        <option value="NO">NO</option>
+
+                                    </select>
+
+                                </td>
+
+                                <td colspan="5"
+                                    style="border:none;background:#efefef;">
+                                </td>
+
+                            </tr>
+
+                            <!-- EWS CERTIFICATE ROW -->
+
+                            <tr id="trEwsCertificate" style="display:none;">
+
+                                <td class="blue">
+                                    EWS Category From<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="white">
+
+                                    <select asp-for="EWS_CATEGORY_TYPE"
+                                            class="ddl">
+
+                                        <option value="">--Select--</option>
+
+                                        <option value="TG SEVA">TG SEVA</option>
+
+                                        <option value="MEESEVA">MEESEVA</option>
+
+                                        <option value="OTHERS">OTHERS</option>
+
+                                    </select>
+
+                                </td>
+
+                                <td class="blue">
+                                    EWS Certificate Number<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="white">
+
+                                    <input type="text"
+                                           asp-for="EWS_NUMBER"
+                                           class="txtInput"
+                                           maxlength="17" />
+
+                                </td>
+
+                                <td class="blue">
+                                    Upload EWS Certificate<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="white">
+
+                                    <input type="file" asp-for="EWS_CERTIFICATE"
+                                           id="ewsFile"
+                                           name="ewsFile"
+                                           class="txtInput" />
+
+                                </td>
+
+                            </tr>
+                           @*  <tr id="trEwsCertificate" style="display:none;">
+
+                                <td class="blue">EWS Category From</td>
+
+                                <td class="white">
+                                    <select asp-for="EWS_CATEGORY_TYPE" class="ddl">
+                                        <option value="">--Select--</option>
+                                        <option value="TG SEVA">TG SEVA</option>
+                                        <option value="MEESEVA">MEESEVA</option>
+                                        <option value="OTHERS">OTHERS</option>
+                                    </select>
+                                </td>
+
+                                <td class="blue">
+                                    EWS<br />
+                                    Certificate Number
+                                </td>
+
+                                <td class="blue">
+                                    <input type="text" asp-for="EWS_NUMBER" class="txtInput" maxlength="17" />
+                                </td>
+
+                                <td colspan="3" style="border:none;background:#efefef;"></td>
+
+                            </tr> *@
+
+
+
+                            <tr>
+                                <td class="blue">Mobile Number<span class="text-danger">*</span></td>
+                                <td class="white">
+                                    <input type="text" asp-for="MOBILE_NO" value="@Model.MOBILE_NO" class="txtInput" maxlength="10"
+                                           minlength="10"
+                                           pattern="[0-9]{10}"
+                                           inputmode="numeric"
+                                           onkeypress="return onlyNumbers(event)"
+                                           oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);" />
+                                    <span id="mobileError" style="color:red;font-size:14px;"></span>
+                                </td>
+                                <td class="blue">Alternate Mobile Number</td>
+                                <td class="white">
+                                    <input type="text" asp-for="ALTERNATE_MOBILE_NO" class="txtInput" />
+                                </td>
+
+                            </tr>
+                            <tr>
+                                @*  <td class="blue">Upload Caste Ceritficate File</td>
+
+                        <td class="white" colspan="3">
+
+                            <input type="file"
+                                   id="pdfFile"
+                                   name="pdfFile"
+                                   accept=".pdf"
+                                   onchange="validatePDF()" />
+
+                            <br />
+                            
+                            
+                            <span style="color:red;font-size:13px;">
+                                Upload PDF files only &amp; file size must be less than or equal to 1MB and greater than 5KB
+                            </span>
+
+                            <br />
+
+                            <span id="fileError" style="color:red;font-size:14px;"></span>
+
+                        </td> *@
+                            </tr>
+
+                        </table>
+                    </div>
+                    <br />
+                    @* <div class="title-bar">
+                Special Categories
+            </div> *@
+                    <label style="font-size:30px; font-weight:600; color:blue;">
+                        Special Categories
+                    </label>
+                    <br />
+                    <br />
+
+                    <div class="form-row">
+                        <table class="table table-bordered tblDetails " style="width:100%; border-collapse:collapse; font-family:Arial;">
+
+
+
+                            <tr>
+                                <td style="width:36%;" class="blue">
+                                    @* Differently Abled<br />(Physically Challenged) *@
+                                    Type of PH <br /> (Physically Handicapped)<span class="text-danger">*</span>
+                                </td>
+
+                                <td style="width:42%;" class="white">
+                                    <select asp-for="DifferentlyAbledPH"
+                                            id="ddlPH"
+                                            class="form-control"
+                                            onchange="togglePH()">
+
+                                        <option value="Not Applicable">Not Applicable</option>
+                                        <option value="Orthopedic Disability">Orthopedic Disability</option>
+
+                                    </select>
+                                </td>
+
+
+                                <td style="width:12%;" class="blue">
+                                    NCC
+                                </td>
+
+                                <td style="width:10%;" class="white">NO</td>
+                            </tr>
+
+                            <tr>
+                                <td style="padding:12px; " class="blue">
+                                    Sports &amp; Games
+                                </td>
+
+                                <td class="white">NO</td>
+
+                                <td style="padding:12px; " class="blue">
+                                    CAP
+                                </td>
+
+                                <td class="white">NO</td>
+                            </tr>
+
+                            
+                            <!-- PH Extra Row -->
+                            <tr id="trPH" style="display:none;">
+                                <td class="blue">Sadarem Number</td>
+
+                                <td colspan="3" style="padding:8px;" class="white">
+                                    <input type="text" asp-for="PH_CERTIFICATE_NO" value="@Model.PH_CERTIFICATE_NO" class="form-control" maxlength="20" />
+                                </td>
+                            </tr>
+
+                            <!-- Upload PDF -->
+                            @* <tr id="trScouts" style="display:none;">
+                        <td class="blue">Scouts &amp; Guide Certificate</td>
+
+                        <td colspan="3" style="padding:8px;" class="white">
+
+                            <input type="file"
+                                   id="pdfFile"
+                                   accept=".pdf"
+                                   onchange="validatePDF()" />
+
+                            <br />
+
+                            <span style="color:red;font-size:13px;">
+                                Upload PDF files only &amp; file size must be less than or equal to 1MB and greater than 5KB
+                            </span>
+
+                            <br />
+
+                            <span id="fileError" style="color:red;font-size:13px;"></span>
+
+                        </td>
+                    </tr> *@
+
+                        </table>
+                    </div>
+
+                    <br />
+
+
+                    @* <div class="title-bar">
+                Educational DETAILS
+            </div> *@
+                    <label style="font-size:30px; font-weight:600; color:blue;">
+                        Educational Details
+                    </label>
+                    <br />
+                    <br />
+
+                    <div class="form-row">
+                        <table class="tblDetails" style="width:100%;">
+
+                            <tr>
+                                <td class="blue">S.No</td>
+                                <td class="blue">Class<span class="text-danger">*</span></td>
+                                @* <td class="blue">Institute</td> *@
+                                <td class="blue">Place of Study<span class="text-danger">*</span></td>
+                                <td class="blue">District<span class="text-danger">*</span></td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">1</td>
+                                <td class="white">Class-1</td>
+                                @* <td class="white">KITS WARANGAL</td> *@
+                                <td class="white">WARANGAL</td>
+                                <td class="white">@Model.CLASSVII_STUDIED_DIST</td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">2</td>
+                                <td class="white">Class-2</td>
+                                @* <td class="white">KITS WARANGAL</td> *@
+                                <td class="white">WARANGAL</td>
+                                <td class="white">@Model.CLASSVII_STUDIED_DIST</td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">3</td>
+                                <td class="white">Class-3</td>
+                                @* <td class="white">KITS WARANGAL</td> *@
+                                <td class="white">WARANGAL</td>
+                                <td class="white">@Model.CLASSVII_STUDIED_DIST</td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">4</td>
+                                <td class="white">Class-4</td>
+                                @* <td class="white">KITS WARANGAL</td> *@
+                                <td class="white">WARANGAL</td>
+                                <td class="white">@Model.CLASSVII_STUDIED_DIST</td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">5</td>
+                                <td class="white">Class-5</td>
+                                @* <td class="white">KITS WARANGAL</td> *@
+                                <td class="white">WARANGAL</td>
+                                <td class="white">@Model.CLASSVII_STUDIED_DIST</td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">6</td>
+                                <td class="white">Class-6</td>
+                                @* <td class="white">KITS WARANGAL</td> *@
+                                <td class="white">WARANGAL</td>
+                                <td class="white">@Model.CLASSVII_STUDIED_DIST</td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">7</td>
+                                <td class="white">Class-7</td>
+                                @* <td class="white">KITS WARANGAL</td> *@
+                                <td class="white">WARANGAL</td>
+                                <td class="white">@Model.CLASSVIII_STUDIED_DIST</td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">8</td>
+                                <td class="white">Class-8</td>
+                                @* <td class="white">KITS WARANGAL</td> *@
+                                <td class="white">WARANGAL</td>
+                                <td class="white">@Model.CLASSIX_STUDIED_DIST</td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">9</td>
+                                <td class="white">Class-9</td>
+                                @* <td class="white">KITS WARANGAL</td> *@
+                                <td class="white">WARANGAL</td>
+                                <td class="white">@Model.CLASSX_STUDIED_DIST</td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">10</td>
+                                <td class="white">Inter 1st year / Equivalent</td>
+                                @* <td class="white">KITS WARANGAL</td> *@
+                                <td class="white">WARANGAL</td>
+                                <td class="white">@Model.CLASSXI_STUDIED_DIST</td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">11</td>
+                                <td class="white">Inter 2nd year / Equivalent</td>
+                                @* <td class="white">KITS WARANGAL</td> *@
+                                <td class="white">WARANGAL</td>
+                                <td class="white">@Model.CLASSXII_STUDIED_DIST</td>
+                            </tr>
+
+                            <tr>
+                                <td class="blue">Area of Reservation<span class="text-danger">*</span></td>
+                                <td colspan="3" class="blue"></td>
+                                <td class="white">AU</td>
+                            </tr>
+
+                        </table>
+                    </div>
+                    <br />
+                    <div class="form-row">
+                        <table class="tblDetails" style="width:100%;">
+
+                            <tr>
+                                <td class="blue">TG EAPCET Hall Ticket No.<span class="text-danger">*</span></td>
+
+                                <td class="white">@Model.EAPCET_HALL_TIC_NO</td>
+
+                                <td class="blue">Rank<span class="text-danger">*</span></td>
+                                <td class="white">@Model.RANK</td>
+
+                                <td class="blue">Marks<span class="text-danger">*</span></td>
+                                <td class="white">@Model.EAPCET_MARKS</td>
+                            </tr>
+
+                        </table>
+                    </div>
+                    <br />
+                    <br />
+
+                    @* <div class="title-bar">
+                Intermediate/Equivalent
+            </div> *@
+                    <label style="font-size:30px; font-weight:600; color:blue;">
+                        Intermediate/Equivalent
+                    </label>
+                    <br />
+
+                    <div class="form-row">
+                        <table class="tblDetails" style="width:100%;">
+
+                            <tr>
+                                <td class="blue">
+                                    @* Hall Ticket No.<span style="color:red">*</span> *@
+                                    Hall Ticket No.<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="blue">
+                                    Type of the Exam<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="blue">
+                                    Aggregate % of English,Physics,Chemistry and Biology.<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="blue">
+                                    Upload Certificate<span class="text-danger">*</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="white">@Model.QUAL_EXAM_HALL_TIC_NO</td>
+                                @* <td class="white">
+                            <input type="text" class="txtInput"
+                                   value="@Model.QUAL_EXAM_HALL_TIC_NO" />
+                        </td> *@
+
+                                @* <td class="white">
+                            <select asp-for="QUAL_EXAM_ID"
+                                    asp-items="Model.QualExamList"
+                                    class="ddl">
+                               
+                            </select>
+                        </td> *@
+
+                                <td class="white">@Model.QUAL_EXAM_NAME</td>
+                                @* <select class="ddl">
+                                <option value="">--Select--</option>
+                                <option selected>@Model.QUAL_EXAM_NAME</option>
+                            </select> *@
+
+
+
+                                <td class="white">
+                                    <input type="text" asp-for="QUAL_EXAM_MARKS_PERCENTAGE" class="txtInput" maxlength="5" />
+                                </td>
+
+                                <td class="white">
+
+                                    <input type="file"
+                                           accept=".pdf"
+                                           asp-for="QUAL_EXAM_CERTIFICATE_FILE" />
+
+                                    <br />
+
+                                    <span style="color:red;font-size:13px;">
+                                        Upload PDF files only & file size must be less than or equal to 1MB and greater than 5KB
+                                    </span>
+
+                                    <br />
+
+                                    <span id="fileError2" style="color:red;font-size:13px;"></span>
+
+                                </td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+                    <br />
+
+                    <div class="form-row">
+                        <table class="tblDetails">
+                            <tr>
+                                <td class="blue">
+                                    Are you a candidate from agriculturist family(Farmers' Quota)?<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="white" colspan="3">
+
+                                    <select id="ddlFarmer" asp-for="FARMER_QUOTA" class="ddl" onchange="toggleFarmerQuota()">
+                                        <option value="">--Select--</option>
+                                        <option value="YES">Yes</option>
+                                        <option value="NO">No</option>
+                                    </select>
+
+                                </td>
+                            </tr>
+
+                            <!-- FORM 1 -->
+                            <tr id="trForm1" style="display:none;">
+
+                                <td class="blue">
+                                    Form 1<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="white" colspan="3">
+
+                                    <input type="file"
+                                           asp-for="FARMER_FORM_1_FILE"
+                                           accept=".pdf"
+                                           onchange="validateFarmerPDF(this,'form1Error')" />
+                                    @* <input type="file"
+                                       id="form1File"
+                                       name="form1File"
+                                       accept=".pdf"
+
+                                       onchange="validateFarmerPDF(this,'form1Error')" /> *@
+
+                                    @* <input type="file" asp-for="FARMER_FORM_1"
+                                   id="form1File"
+                                   accept=".pdf"
+                                   onchange="validateFarmerPDF(this,'form1Error')" /> *@
+
+                                    <br />
+
+                                    <span id="form1Error" style="color:red;font-size:13px;"></span>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- FORM 2 -->
+                            <tr id="trForm2" style="display:none;">
+
+                                <td class="blue">
+                                    Form 2<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="white" colspan="3">
+                                    <input type="file"
+                                           asp-for="FARMER_FORM_2_FILE"
+                                           accept=".pdf"
+                                           onchange="validateFarmerPDF(this,'form1Error')" />
+
+                                    @* <input type="file"
+                                       id="form2File" asp-for="FARMER_FORM_2"
+                                   accept=".pdf"
+                                   onchange="validateFarmerPDF(this,'form2Error')" /> *@
+
+                                    <br />
+
+                                    <span id="form2Error" style="color:red;font-size:13px;"></span>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- PATTADAR -->
+                            <tr id="trPattadar" style="display:none;">
+
+                                <td class="blue">
+                                    Original Pattadar Passbook (or)<br />
+                                    1B Adangal from Mee-seva<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="white" colspan="3">
+
+                                    <input type="file"
+                                           asp-for="PAATTADAR_PASS_BOOK_1B_FILE"
+                                           accept=".pdf"
+                                           onchange="validateFarmerPDF(this,'pattadarError')" />
+
+                                    @* <input type="file"
+                                       id="pattadarFile" asp-for="PAATTADAR_PASS_BOOK_1B"
+                                   accept=".pdf"
+                                   onchange="validateFarmerPDF(this,'pattadarError')" /> *@
+
+                                    <br />
+
+                                    <span id="pattadarError" style="color:red;font-size:13px;"></span>
+
+                                </td>
+
+                            </tr>
+                        </table>
+                    </div>
+
+                    <br />
+
+                    <div class="form-row">
+                        <table class="tblDetails">
+                            <tr>
+                                <td class="blue">
+                                    Do you want to make any changes/upload any document or correction
+                                    (Grievance Request) in the above information provided ?
+                                    Apply for Grievance Request.<span class="text-danger">*</span>
+                                </td>
+
+                                <td class="white" colspan="3">
+
+                                    <select id="ddlGrievance" asp-for="GRIEVANCE_REQUEST" class="ddl" onchange="toggleDeclaration()">
+                                        <option value="">--Select--</option>
+                                        <option value="YES">Yes</option>
+                                        <option value="NO">No</option>
+                                    </select>
+
+                                    <br />
+
+                                    <span style="color:red;font-size:13px;">
+                                        Note: Grievance request can be availed only Once for uploading documents..
+                                        NCC, CAP, Farmers' Quota etc.
+                                    </span>
+
+                                </td>
+                            </tr>
+
+                            <!-- DECLARATION SECTION -->
+
+                            <tr id="trDeclaration" style="display:none;">
+
+                                <td colspan="4" class="white" style="padding:15px;">
+
+                                    <input type="checkbox"
+                                           id="chkDeclaration" asp-for="DECLARATION_ACCEPTED" />
+
+                                    <span style="font-size:15px; line-height:28px;">
+
+                                        I promise to abide by the rules/regulations and the orders
+                                        of the University, its Authorities and Officers.
+                                        I do hereby declare that the information furnished in this
+                                        application is true to the best of my knowledge and belief.
+
+                                        I am aware that in the event of any information being found
+                                        to be false or untrue or if I indulging ragging / misbehave
+                                        with other students/teachers/staff of the University,
+                                        I shall be liable to such action by the University as it may
+                                        deem proper apart from penal action under Law.
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+                    <br />
+
+                    <div class="form-row">
+
+                        <table class="tblDetails">
+
+                            <!-- Question Row -->
+                            <tr>
+
+                                <td class="blue">
+                                    I am not suffering from the following disabilities ?
+                                    <span style="color:red">*</span>
+                                </td>
+
+                                <td class="white" colspan="3">
+
+                                    <select id="ddlDisability" asp-for="CHECK_ELIGIBILITY_DISABILITY"
+                                            class="ddl"
+                                            onchange="checkEligibility()">
+
+                                        <option value="">--Select--</option>
+                                        <option value="YES">Yes</option>
+                                        <option value="NO">No</option>
+
+                                    </select>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- Details Row -->
+                            <tr>
+
+                                <td class="white" colspan="4">
+
+                                    <span style="font-weight:normal;
+                                         line-height:28px;
+                                         margin:12px;
+                                         display:block;">
+
+                                        a) Disability of the total body including chest or spine exceeding 50%<br />
+
+                                        b) Disability of the lower limb exceeding 50%<br />
+
+                                        c) Disability of the upper limb<br />
+
+                                        d) Visual or hearing impairment<br />
+
+                                        e) Progressive diseases like myopathies<br />
+
+                                        f) Any disability that interferes with the performance of veterinary duties.
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+
+                    <br />
+                    <button class="submit-btn" type="button" id="btnSubmit" style=" margin: auto; display: flex;
+                        width: 16%;  padding: 7px 23px 10px 59px; border-radius: 8px;">
+                        SUBMIT
+                    </button>
+                    <br />
+
+
+                </div>
+            }
+            <div class="upload-note-box">
+
+                Note : Upload PDF files only & file size must be less than or equal to 1MB and greater than 5KB.
+            </div>
+
+        </form>
+
+
+    </div>
+
+    <!-- Details -->
+    @*  <form asp-action="InsertAdmission" id="admissionForm"
+          asp-controller="Admission"
+          method="post"
+          enctype="multipart/form-data" >
+  
+    </form> *@
+
+
+</div>
+
+
+
+<script>
+    function onlyNumbers(e) {
+        var code = e.which ? e.which : e.keyCode;
+
+        if (code >= 48 && code <= 57) {
+            return true;
+        }
+        return false;
+    }
+
+    function validateMobile() {
+
+        var mobile = document.getElementById("mobileNo").value;
+        var error = document.getElementById("mobileError");
+
+        mobile = mobile.replace(/[^0-9]/g, '');
+        document.getElementById("mobileNo").value = mobile;
+
+        if (mobile.length == 0) {
+            error.innerHTML = "";
+        }
+        else if (mobile.length != 10) {
+            error.innerHTML = "Please Enter Correct Mobile Number";
+        }
+        else {
+            error.innerHTML = "";
+        }
+    }
+</script>
+<script>
+    function validatePDF() {
+
+        var fileInput = document.getElementById("pdfFile");
+        var error = document.getElementById("fileError");
+
+        error.innerHTML = "";
+
+        if (fileInput.files.length == 0)
+            return;
+
+        var file = fileInput.files[0];
+
+        var ext = file.name.split('.').pop().toLowerCase();
+
+        if (ext != "pdf") {
+            error.innerHTML = "Please upload PDF file only";
+            fileInput.value = "";
+            return;
+        }
+
+        var size = file.size; // bytes
+
+        if (size > 1048576) {
+            error.innerHTML = "File size must be less than or equal to 1MB";
+            fileInput.value = "";
+            return;
+        }
+
+        if (size < 5120) {
+            error.innerHTML = "File size must be greater than 5KB";
+            fileInput.value = "";
+            return;
+        }
+    }
+</script>
+<script>
+    function togglePH() {
+        debugger;
+
+        var val = document.getElementById("ddlPH").value;
+
+        if (val == "Orthopedic Disability")
+            document.getElementById("trPH").style.display = "";
+
+        else
+            document.getElementById("trPH").style.display = "none";
+            $("#trPH").find("input, select, textarea").val("");
+    }
+
+    function toggleScouts() {
+
+        var val = document.getElementById("ddlScouts").value;
+
+        if (val == "YES")
+            document.getElementById("trScouts").style.display = "";
+        else
+            document.getElementById("trScouts").style.display = "none";
+    }
+
+    function validatePDF() {
+
+        var fileInput = document.getElementById("pdfFile");
+        var error = document.getElementById("fileError");
+
+        error.innerHTML = "";
+
+        if (fileInput.files.length == 0)
+            return;
+
+        var file = fileInput.files[0];
+        var ext = file.name.split('.').pop().toLowerCase();
+
+        if (ext != "pdf") {
+            error.innerHTML = "Please upload PDF file only";
+            fileInput.value = "";
+            return;
+        }
+
+        if (file.size > 1048576) {
+            error.innerHTML = "File size must be less than or equal to 1MB";
+            fileInput.value = "";
+            return;
+        }
+
+        if (file.size < 5120) {
+            error.innerHTML = "File size must be greater than 5KB";
+            fileInput.value = "";
+            return;
+        }
+    }
+</script>
+
+<script>
+    window.onload = function () {
+        togglePH();
+    };
+</script>
+
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        var category = '@Model?.CATEGORY_NAME';
+
+        if (!category) return;
+
+        category = category.trim().toUpperCase();
+
+        // =====================================
+        // CONTROLS
+        // =====================================
+
+        var txt =
+            document.getElementById("txtCaste");
+
+        var ddl =
+            document.getElementById("ddlCaste");
+
+        var hidden =
+            document.getElementById("hdnCategory");
+
+        var trCasteCertificate =
+            document.getElementById("trCasteCertificate");
+
+        var trEwsOption =
+            document.getElementById("trEwsOption");
+
+        var trEwsCertificate =
+            document.getElementById("trEwsCertificate");
+
+        var ddlEws =
+            document.getElementById("ddlEws");
+
+        // =====================================
+        // CATEGORY LISTS
+        // =====================================
+
+        var bcList = [
+            "BC_A",
+            "BC_B",
+            "BC_C",
+            "BC_D",
+            "BC_E"
+        ];
+
+        var scList = [
+            "SC_GROUP I",
+            "SC_GROUP II",
+            "SC_GROUP III"
+        ];
+
+        // =====================================
+        // BC CATEGORY
+        // =====================================
+
+        if (category.startsWith("BC")) {
+
+            ddl.style.display = "block";
+
+            txt.style.display = "none";
+
+            ddl.innerHTML = "";
+
+            bcList.forEach(function (item) {
+
+                var option =
+                    document.createElement("option");
+
+                option.value = item;
+
+                option.text = item;
+
+                if (item === category) {
+
+                    option.selected = true;
+                }
+
+                ddl.appendChild(option);
+
+            });
+
+        }
+
+        // =====================================
+        // SC CATEGORY
+        // =====================================
+
+        else if (category.startsWith("SC")) {
+
+            ddl.style.display = "block";
+
+            txt.style.display = "none";
+
+            ddl.innerHTML = "";
+
+            scList.forEach(function (item) {
+
+                var option =
+                    document.createElement("option");
+
+                option.value = item;
+
+                option.text = item;
+
+                if (item === category) {
+
+                    option.selected = true;
+                }
+
+                ddl.appendChild(option);
+
+            });
+
+        }
+
+        // =====================================
+        // OC / ST / OTHERS
+        // =====================================
+
+        else {
+
+            ddl.style.display = "none";
+
+            txt.style.display = "block";
+
+        }
+
+        // =====================================
+        // DROPDOWN CHANGE
+        // =====================================
+
+        ddl.addEventListener("change", function () {
+
+            txt.value = this.value;
+
+            hidden.value = this.value;
+
+        });
+
+        // =====================================
+        // OC CATEGORY FLOW
+        // =====================================
+
+        if (category === "OC") {
+
+            // Hide caste certificate
+            trCasteCertificate.style.display = "none";
+
+            // Show EWS dropdown
+            trEwsOption.style.display = "";
+
+            // Show/Hide EWS certificate row
+            if (ddlEws.value === "YES") {
+
+                trEwsCertificate.style.display = "";
+
+            }
+            else {
+
+                trEwsCertificate.style.display = "none";
+
+            }
+
+        }
+
+        // =====================================
+        // REMAINING CASTES
+        // =====================================
+
+        else {
+
+            // Show caste certificate row
+            trCasteCertificate.style.display = "";
+
+            // Hide EWS rows
+            trEwsOption.style.display = "none";
+
+            trEwsCertificate.style.display = "none";
+
+        }
+
+        // =====================================
+        // EWS DROPDOWN CHANGE
+        // =====================================
+
+        ddlEws.addEventListener("change", function () {
+
+            if (this.value === "YES") {
+
+                trEwsCertificate.style.display = "";
+
+            }
+            else {
+
+                trEwsCertificate.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+</script>
+
+
+@* <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        var category = '@Model?.CATEGORY_NAME';
+
+        if (!category) return;
+
+        category = category.trim().toUpperCase();
+
+        var txt = document.getElementById("txtCaste");
+        var ddl = document.getElementById("ddlCaste");
+        var hidden = document.getElementById("hdnCategory");
+
+        var trCasteCertificate =
+            document.getElementById("trCasteCertificate");
+
+        var trEwsCertificate =
+            document.getElementById("trEwsCertificate");
+
+        var bcList = [
+            "BC_A",
+            "BC_B",
+            "BC_C",
+            "BC_D",
+            "BC_E"
+        ];
+
+        var scList = [
+            "SC_GROUP I",
+            "SC_GROUP II",
+            "SC_GROUP III"
+        ];
+
+        // =========================
+        // BC CATEGORY
+        // =========================
+        if (category.startsWith("BC")) {
+
+            ddl.style.display = "block";
+            txt.style.display = "none";
+
+            ddl.innerHTML = "";
+
+            bcList.forEach(function (item) {
+
+                var option = document.createElement("option");
+
+                option.value = item;
+                option.text = item;
+
+                if (item === category) {
+                    option.selected = true;
+                }
+
+                ddl.appendChild(option);
+            });
+        }
+
+        // =========================
+        // SC CATEGORY
+        // =========================
+        else if (category.startsWith("SC")) {
+
+            ddl.style.display = "block";
+            txt.style.display = "none";
+
+            ddl.innerHTML = "";
+
+            scList.forEach(function (item) {
+
+                var option = document.createElement("option");
+
+                option.value = item;
+                option.text = item;
+
+                if (item === category) {
+                    option.selected = true;
+                }
+
+                ddl.appendChild(option);
+            });
+        }
+
+        // =========================
+        // OC / ST / OTHERS
+        // =========================
+        else {
+
+            ddl.style.display = "none";
+            txt.style.display = "block";
+        }
+
+        // =========================
+        // UPDATE VALUES WHEN DROPDOWN CHANGES
+        // =========================
+        ddl.addEventListener("change", function () {
+
+            txt.value = this.value;
+
+            hidden.value = this.value;
+
+        });
+
+        // =========================
+        // OC → SHOW EWS
+        // =========================
+        if (category === "OC") {
+
+            trCasteCertificate.style.display = "none";
+
+            trEwsCertificate.style.display = "";
+        }
+
+        // =========================
+        // REMAINING CASTES
+        // =========================
+        else {
+
+            trCasteCertificate.style.display = "";
+
+            trEwsCertificate.style.display = "none";
+        }
+
+    });
+</script> *@
+
+<script>
+
+    function toggleFarmerQuota() {
+
+        var val = document.getElementById("ddlFarmer").value;
+
+        var form1 = document.getElementById("FARMER_FORM_1_FILE");
+        var form2 = document.getElementById("FARMER_FORM_2_FILE");
+        var pattadar = document.getElementById("PAATTADAR_PASS_BOOK_1B_FILE");
+
+        if (val == "YES") {
+
+            document.getElementById("trForm1").style.display = "";
+            document.getElementById("trForm2").style.display = "";
+            document.getElementById("trPattadar").style.display = "";
+
+            form1.required = true;
+            form2.required = true;
+            pattadar.required = true;
+        }
+        else {
+
+            document.getElementById("trForm1").style.display = "none";
+            document.getElementById("trForm2").style.display = "none";
+            document.getElementById("trPattadar").style.display = "none";
+
+            form1.required = false;
+            form2.required = false;
+            pattadar.required = false;
+
+            form1.value = "";
+            form2.value = "";
+            pattadar.value = "";
+        }
+    }
+
+    function validateFarmerPDF(fileInput, errorId) {
+
+        var error = document.getElementById(errorId);
+        error.innerHTML = "";
+
+        if (fileInput.files.length == 0)
+            return;
+
+        var file = fileInput.files[0];
+        var ext = file.name.split('.').pop().toLowerCase();
+
+        if (ext != "pdf") {
+            error.innerHTML = "Please upload PDF file only";
+            fileInput.value = "";
+            return;
+        }
+
+        if (file.size > 1048576) {
+            error.innerHTML = "File size must be less than or equal to 1MB";
+            fileInput.value = "";
+            return;
+        }
+
+        if (file.size < 5120) {
+            error.innerHTML = "File size must be greater than 5KB";
+            fileInput.value = "";
+            return;
+        }
+    }
+
+</script>
+@* <script>
+
+    function toggleFarmerQuota() {
+
+        var val = document.getElementById("ddlFarmer").value;
+
+        if (val == "YES") {
+
+            document.getElementById("trForm1").style.display = "";
+            document.getElementById("trForm2").style.display = "";
+            document.getElementById("trPattadar").style.display = "";
+
+            document.getElementById("form1File").required = true;
+            document.getElementById("form2File").required = true;
+            document.getElementById("pattadarFile").required = true;
+        }
+        else {
+
+            document.getElementById("trForm1").style.display = "none";
+            document.getElementById("trForm2").style.display = "none";
+            document.getElementById("trPattadar").style.display = "none";
+
+            document.getElementById("form1File").required = false;
+            document.getElementById("form2File").required = false;
+            document.getElementById("pattadarFile").required = false;
+
+            document.getElementById("form1File").value = "";
+            document.getElementById("form2File").value = "";
+            document.getElementById("pattadarFile").value = "";
+        }
+    }
+
+    function validateFarmerPDF(fileInput, errorId) {
+
+        var error = document.getElementById(errorId);
+
+        error.innerHTML = "";
+
+        if (fileInput.files.length == 0)
+            return;
+
+        var file = fileInput.files[0];
+
+        var ext = file.name.split('.').pop().toLowerCase();
+
+        if (ext != "pdf") {
+
+            error.innerHTML = "Please upload PDF file only";
+            fileInput.value = "";
+            return;
+        }
+
+        if (file.size > 1048576) {
+
+            error.innerHTML = "File size must be less than or equal to 1MB";
+            fileInput.value = "";
+            return;
+        }
+
+        if (file.size < 5120) {
+
+            error.innerHTML = "File size must be greater than 5KB";
+            fileInput.value = "";
+            return;
+        }
+    }
+
+</script> *@
+
+<script>
+
+    function toggleDeclaration() {
+
+        var val = document.getElementById("ddlGrievance").value;
+
+        if (val == "NO") {
+
+            document.getElementById("trDeclaration").style.display = "";
+
+            document.getElementById("chkDeclaration").required = true;
+        }
+        else {
+
+            document.getElementById("trDeclaration").style.display = "none";
+
+            document.getElementById("chkDeclaration").checked = false;
+
+            document.getElementById("chkDeclaration").required = false;
+        }
+    }
+
+</script>
+
+<script>
+
+    function checkEligibility() {
+
+        var val = document.getElementById("ddlDisability").value;
+
+        // CHANGE THIS ID TO YOUR ACTUAL SUBMIT BUTTON ID
+        var submitBtn = document.getElementById("btnSubmit");
+
+        if (val == "NO") {
+
+            alert("You are not eligible to apply for B.V.Sc & AH");
+
+            submitBtn.disabled = true;
+
+            submitBtn.style.opacity = "0.5";
+            submitBtn.style.cursor = "not-allowed";
+        }
+        else {
+
+            submitBtn.disabled = false;
+
+            submitBtn.style.opacity = "1";
+            submitBtn.style.cursor = "pointer";
+        }
+    }
+
+</script>
+
+<script>
+    $(function () {
+        $("#dob").datepicker({
+            changeMonth: true,
+            changeYear: true,
+            yearRange: "1900:+0",
+            dateFormat: "dd/mm/yy",
+            maxDate: 0
+        });
+    });
+</script>
+
+@* <script>
+    flatpickr("#dob", {
+        dateFormat: "d/m/Y",
+        maxDate: "today"
+    });
+</script> *@
+<script type="text/javascript">
+
+    $("#btnSubmit").click(function (e) {
+
+        e.preventDefault();
+
+        var form = $("#admissionForm")[0];
+        var data = new FormData(form);
+
+        $.ajax({
+            url: '../Admission/InsertAdmission',
+            type: 'POST',
+            data: data,
+            processData: false,
+            contentType: false,
+
+            success: function (response) {
+
+                if (response.success == false) {
+
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Validation',
+                        text: response.message
+                    });
+
+                }
+                else {
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: 'Submitted Successfully'
+                    }).then(() => {
+                        window.location.href = '../Admission/Admission';
+                    });
+
+                }
+            },
+
+            error: function () {
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Something went wrong'
+                });
+
+            }
+        });
+
+    });
+
+</script>
+
+@* <script type="text/javascript">
+
+      $("#btnSubmit").click(function () {
+
+        var form = $("#admissionForm")[0];
+        var data = new FormData(form);
+
+        $.ajax({
+            url: '/Admission/InsertAdmission',
+            type: 'POST',
+            data: data,
+            processData: false,
+            contentType: false,
+
+            success: function (response) {
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success',
+                    text: 'Submitted Successfully'
+                });
+            },
+
+            error: function () {
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Something went wrong'
+                });
+
+            }
+        });
+
+    });
+
+</script> *@
+
+
+
+
+

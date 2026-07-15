@@ -1,0 +1,850 @@
+﻿@{
+    ViewBag.Title = "Payment Page";
+    Layout = "~/views/shared/_masterlayout.cshtml";
+}
+
+
+<link href="~/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+@* <link href="~/css/all.min.css" rel="stylesheet" /> *@
+
+<style>
+    .declaration-box {
+        border: 2px solid #dcdcdc;
+        border-radius: 10px;
+        padding: 18px;
+        margin-top: 20px;
+        background: #f9f9f9;
+    }
+
+    .declaration-content {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+        .declaration-content input[type="checkbox"] {
+            margin-top: 5px;
+            transform: scale(1.2);
+        }
+
+    .declaration-text p {
+        margin: 0 0 8px 0;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    /* Main Wrapper */
+    .payment-wrapper {
+        background: #fff;
+        border-radius: 14px;
+        padding: 25px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    /* Applicant Card */
+    .details-card {
+        border: none;
+        border-radius: 14px;
+        background: #f7f7f7;
+        overflow: hidden;
+    }
+
+        .details-card .card-header {
+            /* background: #198754; */
+            background: linear-gradient(135deg, #0d6efd, #084298);
+            font-size: 20px;
+            font-weight: 600;
+            border: none;
+        }
+
+    /* Details Rows */
+    .details-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 18px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+        .details-row:last-child {
+            border-bottom: none;
+        }
+
+    .details-label {
+        color: #555;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .details-value {
+        color: #111;
+        font-size: 15px;
+        font-weight: 700;
+        text-align: right;
+    }
+
+    /* Payment Buttons */
+    .payment-card {
+        position: relative;
+        border: 1px solid #dcdcdc;
+        border-radius: 12px;
+        background: #fff;
+        padding: 12px 18px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 500;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        min-height: 60px;
+    }
+
+        .payment-card:hover {
+            border-color: #198754;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+
+        .payment-card.selected {
+            border: 2px solid #198754;
+            background: #eefbf3;
+        }
+
+    /* Tick */
+    .tick {
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        background: #198754;
+        color: #fff;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        font-size: 11px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .payment-card.selected .tick {
+        display: flex;
+    }
+
+    /* Proceed Button */
+    .btn-pay {
+        background: #28a745;
+        color: #fff;
+        border: none;
+        padding: 10px 40px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .btn-pay:hover {
+            background: #218838;
+        }
+</style>
+
+<style>
+    p {
+        text-align: justify;
+    }
+</style>
+
+<style>
+    .custom-input[readonly] {
+        background: #f8f9fa;
+        cursor: pointer;
+    }
+
+    .payment-card-main {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #0d6efd, #084298);
+    }
+
+    .custom-input {
+        height: 48px;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+        .custom-input:focus {
+            box-shadow: 0 0 8px rgba(13,110,253,.25);
+            border-color: #0d6efd;
+        }
+
+    .btn-search {
+        height: 48px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+    .details-card {
+        border-radius: 14px;
+        background: #f8f9fa;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .detail-box {
+        background: white;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #dee2e6;
+        min-height: 45px;
+    }
+
+    .amount-box {
+        font-weight: bold;
+        color: green;
+    }
+
+    @@media(max - width:768px) {
+        .btn-search {
+            width: 100%;
+        }
+    }
+</style>
+<div class="container mt-4">
+
+    <div class="card shadow-lg border-0 payment-card-main">
+
+        <div class="card-header text-white text-center py-3">
+            <h4 class="mb-0">Application Fee Payment</h4>
+        </div>
+
+        <div class="card-body p-4">
+
+            <!-- Search Row -->
+            <div class="row align-items-end g-3">
+
+                <!-- Hallticket -->
+                <div class="col-lg-4 col-md-6">
+                    <label class="form-label fw-semibold">
+                        EAPCET Hall Ticket Number
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text" value="@ViewBag.hallticketnumber"
+                           id="HallTicketNumber"
+                           class="form-control custom-input"
+                           maxlength="11"
+                           autocomplete="on"
+                           placeholder="Enter Hall Ticket Number" />
+                </div>
+
+                <!-- DOB -->
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label fw-semibold">
+                        Date of Birth
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text" autocomplete="on" value="@ViewBag.dateofbirth"
+                           id="DOB"
+                           class="form-control custom-input"
+                           placeholder="DD/MM/YYYY" readonly />
+                </div>
+
+                <!-- Button -->
+
+                <div class="col-lg-2 col-md-12">
+                    <button type="button"
+                            id="btnGetDetails"
+                            class="btn btn-primary w-100 btn-search">
+                        <i class="fas fa-search"></i>
+                        Get Details
+                    </button>
+                </div>
+
+            </div>
+
+
+
+            <!-- Applicant Details -->
+            <div id="detailsSection" class="mt-4" style="display:none;">
+                <div class="payment-wrapper">
+
+                    <!-- Details Card -->
+                    <div class="card details-card">
+
+                        <div class="card-header text-white text-center py-3">
+                            Applicant Details
+                        </div>
+                        <div class="card-body p-0">
+
+                            <div class="details-row">
+                                <span class="details-label">EAPCET Hall Ticket Number</span>
+                                <span class="details-value" id="lblHallticket"></span>
+                            </div>
+
+                            <div class="details-row">
+                                <span class="details-label">Candidate Name</span>
+                                <span class="details-value" id="lblApplicantName"></span>
+                            </div>
+
+                            <div class="details-row">
+                                <span class="details-label"> Aadhar Number</span>
+                                <span class="details-value" id="lblAadhar"></span>
+                            </div>
+
+                            <div class="details-row">
+                                <span class="details-label">Mobile Number</span>
+                                <span class="details-value" id="lblMobile"></span>
+                            </div>
+
+                            <div class="details-row">
+                                <span class="details-label"> Social Category</span>
+                                <span class="details-value" id="lblCategory"></span>  @* lblCategory *@  @* lblPH *@
+                            </div>
+
+                            <div class="details-row">
+                                <span class="details-label">PH</span>
+                                <span class="details-value" id="lblPH"></span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <br />
+                    <h5 class="text-center mb-2">Select Payment Mode</h5>
+                    <hr>
+                    <!-- Payment Methods -->
+                    <div class="mt-4">
+
+                        <div class="row g-3 justify-content-center">
+
+                            <div class="col-md-3">
+                                <label class="payment-card">
+                                    @* onclick="selectCard(this)" *@
+                                    <input type="radio" name="PayMode" value="NBM" hidden />
+                                    <span class="tick">✔</span>
+                                    🏦 Net Banking (HDFC/ICICI/SBI/AXIS)
+                                </label>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="payment-card">
+                                    <input type="radio" name="PayMode" value="NB" hidden />
+                                    <span class="tick">✔</span>
+                                    🌐 Net Banking (Others)
+                                </label>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="payment-card">
+                                    <input type="radio" name="PayMode" value="DC" hidden />
+                                    <span class="tick">✔</span>
+                                    💳 Debit Card
+                                </label>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="payment-card">
+                                    <input type="radio" name="PayMode" value="CC" hidden />
+                                    <span class="tick">✔</span>
+                                    💳 Credit Card
+                                </label>
+                            </div>
+
+                        </div>
+                        <div class="row g-3 justify-content">
+                            <div class="col-md-3">
+                                <label class="payment-card">
+                                    <input type="radio" name="PayMode" value="UPI" hidden />
+                                    <span class="tick">✔</span>
+                                    📱 UPI
+                                </label>
+                            </div>
+                        </div>
+
+
+                        <div class="details-row d-none" id="amountSection">
+                            <span class="details-label">
+                                Total Amount (Rs.)
+                            </span>
+
+                            <span class="details-value" id="lblAmount">
+                            </span>
+                        </div>
+
+
+                        <!-- Proceed Button -->
+                        <div class="text-center mt-4">
+                            <button type="button" class="btn-pay" onclick="ProceedToPayment()">
+                                Proceed to Pay
+                            </button>
+                        </div>
+                        <br />
+
+                        <div class="declaration-box">
+
+                            <div class="declaration-content">
+
+                                <input type="checkbox" id="chkDeclaration" />
+
+                                <div class="declaration-text">
+                                    <p>I hereby declare that the fee payment made by me is true and correct to the best of my knowledge.</p>
+
+                                    <p>I understand that the fee once paid will not be refunded.</p>
+
+                                    <p>I confirm that all details provided during the payment process are accurate.</p>
+
+                                    <p>I take full responsibility for any incorrect information submitted by me.</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="modalpopup" tabindex="-1" aria-labelledby="envModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="top:-200px;">
+        <div class="modal-content shadow-lg border-0">
+
+            <!-- Header -->
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold" id="envModalLabel">
+                    Note:
+                </h5>
+
+                <!-- Cross Mark -->
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body text-center">
+                <p class="font-weight-bold">
+                    In case your amount is debited and the website gets disconnected before
+                    payment receipt generation, kindly check your
+                    <a href="@Url.Action("PaymentStatus", "PaymentStatus")">Payment Status</a>.
+                    If "Payment Details Not Found", do fresh payment.
+                </p>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <a class="btn btn-success"
+                   href="@Url.Action("PaymentStatus", "PaymentStatus")">
+                    PAYMENT STATUS
+                </a>
+                <!-- Close Button -->
+                <button type="button" class="btn btn-danger"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<script src="~/js/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+<!-- SweetAlert -->
+<script src="~/js/sweetalert2@11.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
+
+<script>
+        function showPaymentLoader() {
+
+        Swal.fire({
+
+            title: 'Please Wait',
+
+            html: `
+                <div id="lottie-payment-loader"
+                     style="width:180px;
+                            height:180px;
+                            margin:auto;">
+                </div>
+
+                <div style="
+                        margin-top:10px;
+                        font-size:16px;
+                        font-weight:500;
+                        color:#555;">
+
+                    Redirecting to Payment Gateway...
+
+                </div>
+            `,
+
+            allowOutsideClick: false,
+
+            allowEscapeKey: false,
+
+            showConfirmButton: false,
+
+            didOpen: () => {
+
+                lottie.loadAnimation({
+
+                    container:
+                        document.getElementById(
+                            'lottie-payment-loader'),
+
+                    renderer: 'svg',
+
+                    loop: true,
+
+                    autoplay: true,
+
+                    path: 'https://assets2.lottiefiles.com/packages/lf20_2cwDXD.json'
+                });
+            }
+        });
+    }
+</script>
+
+
+
+
+<script>
+
+    $("#btnGetDetails").click(function () {
+
+      $("input[name='PayMode']").prop("checked", false);
+      $(".payment-card").removeClass("selected");
+
+        var hallticket = $("#HallTicketNumber").val().trim();
+        var dob = $("#DOB").val();
+
+        if (hallticket == "") {
+
+            Swal.fire({
+                icon: 'warning',
+                title: 'Hall Ticket Required',
+                text: 'Please enter Hall Ticket Number'
+            });
+
+            return;
+        }
+
+        if (dob == "") {
+
+            Swal.fire({
+                icon: 'warning',
+                title: 'DOB Required',
+                text: 'Please select Date of Birth'
+            });
+
+            return;
+        }
+
+        $("#loader").show();
+        $("#btnText").hide();
+        $("#btnGetDetails").prop("disabled", false);
+
+         showButtonLoader("btnGetDetails","Please wait...");
+
+
+        $.ajax({
+            url: '@Url.Action("GetCandidateDetails", "PaymentGateway")',
+            // url: '/Payment/VerifyApplicant',
+            type: 'POST',
+
+            data: {
+                Hallticket: hallticket,
+                DOB: dob
+            },
+
+            success: function (response) {
+
+                hideButtonLoader("btnGetDetails");
+
+                $("#loader").hide();
+                $("#btnText").show();
+                $("#btnSearch").prop("disabled", false);
+
+                if (response.success == true) {
+
+                    $("#detailsSection").show();
+
+                    $("#lblHallticket").text(response.data.hallticketNum);
+                    $("#lblAadhar").text(response.data.aadharNo);
+                    $("#lblApplicantName").text(response.data.candName);
+                    $("#lblMobile").text(response.data.mobileNo);
+                    // $("#lblCategory").text(response.data.categoryName);
+                    // $("#lblPH").text(response.data.ph);
+
+                      $("#lblCategory")
+                    .text(response.data.categoryName)
+                    .attr("data-id", response.data.categoryId);  //categoryId
+
+                      $("#lblPH")
+                    .text(response.data.ph) // YES / NO
+                    .attr("data-value", response.data.phId); // 1 / 0
+
+                    // $("#lblPaymentMode").text(response.data.paymentMode);
+
+                }
+                else {
+                    hideButtonLoader("btnGetDetails");
+                    $("#detailsSection").hide();
+
+                    Swal.fire({
+                    icon: 'error',
+                    title: 'Alert',
+                    text: response.message || 'No Records Found'
+                });
+                }
+            },
+
+            error: function () {
+                 hideButtonLoader("btnGetDetails");
+                $("#loader").hide();
+                $("#btnText").show();
+                $("#btnSearch").prop("disabled", false);
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Server Error',
+                    text: 'Please try again later'
+                });
+            }
+        });
+
+    });
+
+</script>
+
+<script>
+        $(function () {
+
+        $('#DOB').datepicker({
+            dateFormat: 'dd/mm/yy',
+            changeMonth: true,
+            changeYear: true,
+            yearRange: '1900:2009',
+            maxDate: new Date(2009, 11, 31)
+        });
+
+        $('#DOB').on('click', function () {
+            $(this).datepicker('show');
+        });
+
+    });
+</script>
+
+<script>
+          $(document).ready(function () {
+
+        $('input[name="PayMode"]').on('change', function () {
+
+            $('.payment-card').removeClass('selected');
+
+            $(this).closest('.payment-card').addClass('selected');
+
+            loadAmounts();
+        });
+
+    });
+</script>
+
+
+
+<script>
+        function ProceedToPayment() {
+
+
+        let payMode =
+            $('input[name="PayMode"]:checked').val();
+
+        if (!payMode) {
+
+            Swal.fire({
+                icon: 'warning',
+                title: 'Payment Mode Required',
+                text: 'Please Select Payment Method'
+            });
+
+            return;
+        }
+        if (!$('#chkDeclaration').is(':checked')) {
+
+        Swal.fire({
+            icon: 'warning',
+            title: 'Declaration Required',
+            text: 'Please accept the declaration before proceeding to payment.',
+            confirmButtonText: 'OK'
+        });
+
+        return false;
+    }
+
+        $('.btn-pay').prop('disabled', true);
+
+         showPaymentLoader();
+
+        $.ajax({
+
+            url: '@Url.Action("InitiatePayment", "PaymentGateway")',
+
+            type: 'POST',
+
+            data: {
+                PayMode: payMode
+            },
+
+            success: function (response) {
+
+            if (response.status) {
+
+                    window.location.replace(response.data.redirectUrl.trim());
+                }
+                else {
+
+                    Swal.fire({
+                        icon: 'error',
+                        text: response.message || 'Something went wrong'
+                    });
+
+                    $('.btn-pay')
+                        .prop('disabled', false);
+                }
+            },
+
+            error: function () {
+
+                Swal.fire({
+                    icon: 'error',
+                    text: 'Server Error'
+                });
+
+                $('.btn-pay')
+                    .prop('disabled', false);
+            }
+        });
+    }
+</script>
+
+
+<script>
+    window.onload = function () {
+        var myModal = new bootstrap.Modal(document.getElementById('modalpopup'));
+        myModal.show();  // Block instead of Show
+    };
+</script>
+
+<script>
+        function loadAmounts() {
+
+        let categoryId = $("#lblCategory").data("id");
+
+        let ph = $("#lblPH").data("value");
+
+        let payMode =
+            $('input[name="PayMode"]:checked').val();
+
+        if (!categoryId || !payMode) {
+
+            $('#amountSection').addClass('d-none');
+
+            return;
+        }
+
+        $.ajax({
+
+            url: '@Url.Action("LoadFinalAmounts", "PaymentGateway")',
+
+            type: 'POST',
+
+            data: {
+                CategoryId: categoryId,
+                PH: ph,
+                PayMode: payMode
+            },
+
+            success: function (response) {
+
+                if (response.success) {
+
+                    $('#amountSection')
+                        .removeClass('d-none');
+
+                    $('#lblAmount')
+                        .html(
+                            '₹ ' +
+                            response.applicationFee
+                        );
+                }
+                else {
+
+                    $('#amountSection')
+                        .addClass('d-none');
+
+                    Swal.fire({
+                        icon: 'warning',
+                        text: response.message
+                    });
+                }
+            },
+
+            error: function () {
+
+                $('#amountSection')
+                    .addClass('d-none');
+
+                Swal.fire({
+                    icon: 'error',
+                    text: 'Unable to load amount'
+                });
+            }
+        });
+    }
+</script>
+
+
+<script>
+    function showButtonLoader(buttonId, text) {
+        var btn = $("#" + buttonId);
+
+        btn.prop("disabled", true);
+        btn.data("original-text", btn.html());
+
+        btn.html(`
+    <span class="spinner-border spinner-border-sm me-1"></span>
+            ${text}
+        `);
+    }
+
+    function hideButtonLoader(buttonId) {
+        var btn = $("#" + buttonId);
+
+        btn.prop("disabled", false);
+        btn.html(btn.data("original-text"));
+        }
+</script>

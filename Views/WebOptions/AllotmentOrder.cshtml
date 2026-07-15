@@ -1,0 +1,670 @@
+﻿@using PVNR_VETERINARY.Models.WebOptions
+@model AllotmentOrderViewModel
+
+@{
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+    ViewData["Title"] = "Allotment Order";
+}
+
+<style>
+
+    body {
+        font-family: Arial;
+        background: #f3f3f3;
+    }
+
+    .allotment-wrapper {
+        width: 100%;
+        max-width: 1000px;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border: 1px solid #000;
+    }
+
+
+        
+
+    .main-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #000;
+    }
+
+        .main-table td {
+            border: 1px solid #000;
+            padding: 8px;
+        }
+
+    .header-text {
+        text-align: center;
+        line-height: 1.5;
+    }
+
+    .title-1 {
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .title-2 {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .title-3 {
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .details-table {
+        width: 100%;
+        margin-top: 12px;
+        border-collapse: collapse;
+    }
+
+        .details-table td {
+            border: 1px solid #000;
+            padding: 6px;
+            font-size: 13px;
+        }
+
+    .admission-title {
+        text-align: center;
+        font-weight: bold;
+        color: blue;
+        margin-top: 18px;
+        font-size: 14px;
+    }
+
+
+
+        .admission-title span {
+            color: black;
+            margin-left: 10px;
+        }
+
+    .description-box {
+        border: 1px solid #000;
+        padding: 15px;
+        margin-top: 12px;
+        text-align: justify;
+        line-height: 1.8;
+        font-size: 13px;
+    }
+
+    .section-heading {
+        margin-top: 18px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .instruction-box {
+        border: 1px solid #000;
+        padding: 12px;
+        margin-top: 8px;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .footer-area {
+        margin-top: 40px;
+    }
+
+    .registrar {
+        text-align: right;
+        margin-bottom: 30px;
+    }
+
+    .note {
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .no-print {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    @@page {
+        size: A4;
+        margin: 10mm;
+    }
+
+    @@media print {
+
+        body {
+            background: white;
+        }
+
+        .no-print,
+        header,
+        nav,
+        aside,
+        footer,
+        .navbar,
+        .sidebar,
+        .topbar {
+            display: none !important;
+        }
+
+        .allotment-wrapper {
+            width: 100%;
+            border: none;
+            margin: 0;
+            padding: 0;
+        }
+    }
+
+    .fee-table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+        .fee-table th,
+        .fee-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+    /* .page-break {
+        page-break-before: always;
+        margin-top: 40px;
+    } */
+    .page-break {
+        page-break-before: always;
+        margin-top: 0;
+    }
+
+    @@media print {
+
+        .page-break {
+            page-break-before: always;
+        }
+    }
+
+</style>
+
+<div class="container-fluid p-0" id="printArea">
+
+    <div class="allotment-wrapper">
+
+        <!-- HEADER -->
+
+        <table class="main-table">
+
+            <tr>
+                <td style="width:100px;text-align:center;">
+                    <img src="~/images/pvnrtvulogo.png"
+                         style="width:100px;height:100px;" />
+                </td>
+
+                <td class="header-text">
+
+                    <div class="title-1">
+                        P.V. NARASIMHA RAO TELANGANA VETERINARY UNIVERSITY :: HYDERABAD
+                    </div>
+
+                    <div class="title-2">
+                        Admissions into 2 year Diploma Courses
+                    </div>
+
+                    <div class="title-3">
+                        Academic Year 2026-27
+                    </div>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+
+        <!-- CANDIDATE DETAILS -->
+
+        <table class="details-table">
+
+            <tr>
+                <td class="title-3">Hall Ticket No</td>
+                <td>@Model.HallTicketNumber</td>
+
+                <td class="title-3">Allotted category</td>
+                <td>@Model.AllottedCategory</td>
+            </tr>
+
+            <tr>
+                <td class="title-3">Candidate Name</td>
+                <td>@Model.CandidateName</td>
+
+                <td class="title-3">Father Name</td>
+                <td>@Model.FatherName</td>
+            </tr>
+
+            <tr>
+                <td class="title-3">Gender</td>
+                <td>@Model.Gender</td>
+
+                <td class="title-3">Caste/Region</td>
+                <td>@Model.Category</td>
+            </tr>
+
+        </table>
+
+
+        <!-- TITLE -->
+
+        <div class="admission-title">
+
+            PROVISIONAL ADMISSION (seat allotment) LETTER
+
+            <span>
+                Date : @DateTime.Now.ToString("dd/MM/yyyy")
+            </span>
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="description-box">
+
+            This is to inform that
+            <b>1st Phase Web-Options</b>
+
+            exercised by the candidate, have
+            been processed based on  SSC marks, region, local area, gender, social status, Urban/ Rural.  The Registrar, PVNRTVU is
+            pleased to award PROVISIONAL SELECTION  and allotted seat to the above candidate in
+
+            <b>@Model.CollegeName</b>
+
+            under course 
+
+            <b> @Model.CourseName </b>,Contact No <b>@Model.MobileNo</b>.
+
+
+        </div>
+
+
+
+        <!-- INSTRUCTIONS + CERTIFICATES COMBINED -->
+
+        <div class="section-heading">
+            Instructions to Candidates:
+        </div>
+
+        <div class="instruction-box">
+
+            <ol>
+
+                <li>
+                    The candidate is instructed to take print out of two copies
+                    of allotment letter and report at the above College on
+                    29-08-2026 and 30-08-2026 before 4.00 PM.
+                </li>
+
+                <li>
+                    The candidate is required to submit a copy of allotment
+                    letter and obtain acknowledgement on 2nd copy of allotment
+                    letter from the College where the candidate has reported.
+                    He/she shall retain the acknowledgement copy for future use.
+                </li>
+
+                <li>
+                    Reporting physically at allotted College is compulsory
+                    within the time frame mentioned above to retain the present
+                    allotment; otherwise the allotted seat will be cancelled automatically.
+                </li>
+
+                <li>
+                    The candidates must submit all required certificates
+                    at allotted College along with one copy of the allotment
+                    letter and make payment of specified fee.
+                </li>
+
+                <li>
+                    Original certificates to be produced & submitted at the
+                    time of admission:
+                </li>
+
+            </ol>
+
+            <ol type="i" style="margin-left:35px;">
+
+                <li>SSC or Equivalent pass Certificate.</li>
+
+                <li>Form I, if belongs to Non-municipal area.</li>
+
+                <li>Transfer Certificate from the Institution last studied.</li>
+
+                <li>
+                    Caste Certificate (BC/SC/ST) duly signed by the competent authority.
+                </li>
+
+                <li>
+                    Latest authorized EWS certificate for candidates admitted
+                    under EWS category.
+                </li>
+
+                <li>Study certificates (4th to 10th Class).</li>
+
+                <li>Residence Certificate, if applicable.</li>
+
+                <li>
+                    Original certificates issued by the competent authority
+                    of Special Categories
+                    (CAP/NCC/PH/Sports & Games/Scouts & Guides).
+                </li>
+
+            </ol>
+
+        </div>
+
+
+        <!-- SECOND PAGE -->
+
+        <div class="page-break"></div>
+
+        <div class="instruction-box">
+
+            <div class="admission-title fw-bold text-center">
+
+            Fee to be paid at the time of admission and subsequent semesters
+            (2026 Admitted batch)
+
+        </div>
+
+        <table class="fee-table">
+
+            <thead>
+
+                <tr>
+
+                    <th rowspan="2">Semester</th>
+
+                        <th colspan="2">AHP's under PVNRTVU</th>
+
+                    <th rowspan="2">
+                        AHP's Affiliated<br />
+                            to PVNRTVU
+                    </th>
+
+                </tr>
+
+                <tr>
+
+                    <th>DayScholar</th>
+                    <th>Hosteller</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>I Semester of I year</td>
+                    <td>Rs.5,885/-</td>
+                    <td>
+                        Rs.20,740/- + Establishment charges
+                        of Rs.515/- per month
+                    </td>
+                    <td>Rs.21,500/-</td>
+                </tr>
+
+                <tr>
+                    <td>II Semester of I year</td>
+                    <td>Rs.2,865/-</td>
+                    <td>
+                        Rs.3,910/- + Establishment charges
+                        of Rs.515/- per month
+                    </td>
+                    <td>Rs.17,750/-</td>
+                </tr>
+
+                <tr>
+                    <td>I Semester of II year</td>
+                    <td>Rs.4,485/-</td>
+                    <td>
+                        Rs.5,530/- + Establishment charges
+                        of Rs.515/- per month
+                    </td>
+                    <td>Rs.21,500/-</td>
+                </tr>
+
+                <tr>
+                    <td>II Semester of II year</td>
+                    <td>Rs.3,690/-</td>
+                    <td>
+                        Rs.4,735/- + Establishment charges
+                        of Rs.515/- per month
+                    </td>
+                    <td>Rs.17,750/-</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <div class="text-center mt-2 fw-bold">
+
+            * Includes refundable deposits <br />
+            ** Hostel fees not included for AHP's affiliated to PVNRTVU.
+
+        </div>
+
+
+        <div class=" mt-4">
+
+            <ol start="6">
+
+                <li>
+                        If the admitted candidate cancels his/her seat before the closure of admissions for the Academic Year 2026
+                        2027 an amount of Rs 1,560/- shall be collected for general and Rs 780/- for SC,ST and PH category towards
+                        seat cancellation fee.
+                </li>
+
+                <li>
+                        The academic credentials verified now but found false at later date, the admission of the candidate stands
+                        cancelled and further he/she is liable for criminal prosecution .
+                </li>
+
+                <li>
+                        Since the candidate is required to deposit original cerificate in the Animal Husbandry polytechic at the time of
+                        admission,it is advised to take enough Xerox copies of all academic cetificates before the originals are submitted
+                        in the Animal Husbandry polytechic.
+                </li>
+
+                <li>
+                        <b>Students allotted seats in the second phase are informed that if they had already joined a
+                            college under Phase I, their earlier allotment may stand cancelled.
+                        </b>
+                </li>
+
+            </ol>
+
+        </div>
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <div class="footer-area">
+
+            <div class="registrar">
+                <b>REGISTRAR</b><br />
+                PVNRTVU :: HYDERABAD
+            </div>
+
+            <div class="note">
+
+                *** This computer generated provisional allotment order
+                does not require signature ***
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+<div class="no-print text-center mt-3 mb-3">
+
+    <button type="button"
+            class="btn btn-primary me-2"
+            onclick="printPage()">
+        Print
+    </button>
+
+    <button type="button"
+            class="btn btn-success"
+            onclick="window.location.href='@Url.Action("DownloadAllotmentOrder", "WebOptions")'">
+        Save PDF
+    </button>
+
+</div>
+
+@section Scripts {
+
+    <style>
+
+        @@page {
+            size: A4;
+            margin: 8mm;
+        }
+
+        @@media print {
+
+            html, body {
+                width: 100%;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #fff !important;
+                /* font-family: Arial, sans-serif !important; */
+                font-family: "Times New Roman", serif !important;
+                font-size: 15px !important;
+                color: #000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            header,
+            nav,
+            aside,
+            footer,
+            .navbar,
+            .sidebar,
+            .topbar,
+            .no-print {
+                display: none !important;
+            }
+            body * {
+                visibility: hidden;
+            }
+
+            #printArea,
+            #printArea * {
+                visibility: visible;
+            }
+
+            #printArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .allotment-wrapper {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 8px !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            .title-1 {
+                font-size: 22px !important;
+                font-weight: bold;
+            }
+
+            .title-2 {
+                font-size: 20px !important;
+                font-weight: bold;
+            }
+
+            .title-3,
+            .section-heading,
+            .admission-title {
+                font-size: 20px !important;
+                font-weight: bold;
+            }
+
+            .description-box,
+            .instruction-box,
+            td,
+            th,
+            li,
+            .note {
+                font-size: 20px !important;
+                line-height: 1.6 !important;
+            }
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+
+            td, th {
+                border: 1px solid #000 !important;
+                padding: 8px !important;
+                vertical-align: top;
+            }
+            .description-box,
+            .instruction-box,
+            .details-table,
+            .fee-table,
+            .footer-area {
+                margin-top: 10px !important;
+                margin-bottom :30px !important;
+            }
+            .page-break {
+                page-break-before: always;
+                break-before: page;
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+            }
+            .instruction-box,
+            .fee-table,
+            .details-table {
+                page-break-inside: avoid;
+            }
+
+            .instruction-box{
+                margin-top:30px !important;
+            }
+            .container-fluid,
+            .container,
+            .row,
+            .col {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+        }
+
+    </style>
+}
+<script>
+
+    function printPage() {
+
+        document.title = "Allotment_Order";
+
+        window.print();
+    }
+
+</script>
+

@@ -1,0 +1,223 @@
+﻿@{
+    ViewData["Title"] = "OTP Verification";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+
+    var mobile = ViewBag.Mobile as string;
+    var maskedMobile = "";
+
+    if (!string.IsNullOrEmpty(mobile) && mobile.Length >= 4)
+    {
+        maskedMobile = "XXXXXX" + mobile.Substring(mobile.Length - 4);
+    }
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-5 col-md-6">
+
+            <div class="card shadow-lg rounded-4 border-0">
+
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="fw-bold mb-0">OTP Verification</h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="text-center mb-4">
+
+                        <p class="mb-1">
+                            OTP sent to mobile number
+                        </p>
+
+                        <h5 class="fw-bold text-success">
+                            @maskedMobile
+                        </h5>
+
+                    </div>
+
+                    <!-- OTP FORM -->
+
+                    <form asp-action="VerifyOTP" method="post" id="otpForm">
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-bold">
+                                Enter OTP
+                            </label>
+
+                            <div class="d-flex gap-2">
+
+           
+                                @* <input type="text"
+                                       id="otp"
+                                       name="otp"
+                                       value=""
+                                       class="form-control text-center shadow-sm"
+                                       maxlength="6"
+                                       placeholder="Enter 6 digit OTP"
+                                       autocomplete="off" /> *@
+
+                                <div class="d-flex justify-content-between gap-2">
+
+                                    <input type="text" class="otp-box form-control text-center" maxlength="1">
+                                    <input type="text" class="otp-box form-control text-center" maxlength="1">
+                                    <input type="text" class="otp-box form-control text-center" maxlength="1">
+                                    <input type="text" class="otp-box form-control text-center" maxlength="1">
+                                    <input type="text" class="otp-box form-control text-center" maxlength="1">
+                                    <input type="text" class="otp-box form-control text-center" maxlength="1">
+
+                                </div>
+
+                                <input type="hidden" name="otp" id="otp">
+
+                                <button type="button"
+                                        id="resendBtn"
+                                        class="btn fw-bold btn-warning btn-sm">
+                                    Resend
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-grid mt-4">
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg shadow-sm">
+
+                                Verify OTP
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function () {
+
+                    $(".otp-input").val("");
+        $("#otp").val("");
+        $(".otp-input:first").focus();
+
+            // VERIFY OTP VALIDATION
+            // $("#otpForm").submit(function (e) {
+
+            //     var otp = $("#otp").val();
+
+            //     if (!otp) {
+            //         toastr.error("Please enter OTP");
+            //         e.preventDefault();
+            //         return false;
+            //     }
+
+            //     if (otp.length != 6) {
+            //         toastr.error("OTP must be 6 digits");
+            //         e.preventDefault();
+            //         return false;
+            //     }
+
+            // });
+
+
+            // ONLY NUMBERS IN OTP FIELD
+            // $("#otp").keypress(function (e) {
+
+            //     if (e.which < 48 || e.which > 57) {
+            //         return false;
+            //     }
+
+            // });
+
+                    const inputs = document.querySelectorAll(".otp-box");
+
+        inputs.forEach((input, index) => {
+
+            input.addEventListener("input", function () {
+
+                this.value = this.value.replace(/[^0-9]/g,'');
+
+                if (this.value && index < inputs.length - 1)
+                {
+                    inputs[index + 1].focus();
+                }
+
+                combineOTP();
+            });
+
+            input.addEventListener("keydown", function (e) {
+
+                if (e.key === "Backspace" && !this.value && index > 0)
+                {
+                    inputs[index - 1].focus();
+                }
+
+            });
+
+        });
+
+
+        function combineOTP()
+        {
+            let otp = "";
+
+            inputs.forEach(input => {
+                otp += input.value;
+            });
+
+            document.getElementById("otp").value = otp;
+
+            if (otp.length === 6)
+            {
+                $("#otpForm").submit();
+            }
+        }
+
+
+            // RESEND OTP BUTTON
+        $("#resendBtn").click(function () {
+
+            $.ajax({
+                url: '@Url.Action("ResendOTP", "WebOptions")',
+                type: 'POST',
+                success: function (response) {
+
+                    if (response.success) {
+                        toastr.success("OTP resent successfully");
+                    } else {
+                        toastr.error("Failed to resend OTP");
+                    }
+
+                },
+                error: function () {
+                    toastr.error("Server error");
+                }
+            });
+
+        });
+        });
+    </script>
+
+    @if (ViewBag.Error != null)
+    {
+        <script>
+            toastr.error("@ViewBag.Error");
+        </script>
+
+}
+}

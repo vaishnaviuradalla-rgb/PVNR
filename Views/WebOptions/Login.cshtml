@@ -1,0 +1,214 @@
+﻿@using PVNR_VETERINARY.Models.WebOptions
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Web Options Entry";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+@if (TempData["Error"] != null)
+{
+    <script>
+        $(document).ready(function () {
+            toastr.error("@TempData["Error"]");
+        });
+    </script>
+}
+
+<style>
+    .btn-search {
+        height: 48px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+
+    .details-card .card-header {
+        /* background: #198754; */
+        background: linear-gradient(135deg, #0d6efd, #084298);
+        font-size: 20px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #0d6efd, #084298);
+    }
+
+    .custom-input[readonly] {
+        background: #f8f9fa;
+        cursor: pointer;
+    }
+
+    .custom-input {
+        height: 48px;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+        .custom-input:focus {
+            box-shadow: 0 0 8px rgba(13,110,253,.25);
+            border-color: #0d6efd;
+        }
+
+    .payment-card-main {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg col-md-12">
+
+            <div class="card shadow-lg rounded-4 border-0 payment-card-main">
+
+                <div>
+
+                    <div class="card-header text-white text-center py-3">
+                        <h4 class="text-center fw-bold">Web Options For Choosing College</h4>
+                    </div>
+                    <div class="p-4">
+                    <!-- Important Instructions -->
+                    <div class="alert alert-warning shadow-sm mb-4">
+                        <h6 class="fw-bold text-danger mb-2">
+                            Important Instructions
+                        </h6>
+                        <ol class="mb-0 ps-3">
+                            <li>Check the fee structure given in information bulletin before exercising web options.</li>
+                            <li>Candidates can save the partial options and revisit page to modify /add/change order sequence before the Cutoff date & time.</li>
+                            <li>Data once freezed will not be given for edit under any cirumstances.</li>
+                            <li>If the exercised options are saved and not freezed, last saved options will be considered for allotment.</li>
+                            <li>If any candidate has exercised the options partially and not freezed the final options, last saved data will be considered in order and remaining (un-chosen) seats will be auto pushed by the system and allotment will be done accordingly.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Error Message -->
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger mb-3 shadow-sm">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <!-- Form -->
+                    <form asp-action="Login" asp-controller="WebOptions" method="post" class="needs-validation" novalidate>
+                        <div class="row">
+                                <div class="mb-3 col-md-6">
+                                    <label asp-for="HallTicketNumber" class="form-label fw-bold">
+                                        <i class="bi bi-card-text me-2"></i>TG EAPCET Hall Ticket Number
+                                    </label>
+
+                                    <input asp-for="HallTicketNumber"
+                                           class="form-control form-control-lg shadow-sm"
+                                           placeholder="Enter Hall Ticket Number"
+                                           autocomplete="off"
+                                           maxlength="10"
+                                           oninput="this.value = this.value.replace(/[^a-zA-Z0-9]/g, '')" />
+
+                                    <span asp-validation-for="HallTicketNumber" class="text-danger"></span>
+                                </div>
+
+
+                            <div class="mb-4 col-md-6">
+                                <label asp-for="DateOfBirth" class="form-label fw-bold">
+                                    <i class="bi bi-calendar3 me-2"></i>Date of Birth
+                                </label>
+
+                                <input asp-for="DateOfBirth"
+                                       id="dobCalender"
+                                       class="form-control form-control-lg shadow-sm"
+                                       placeholder="Select Date of Birth"
+                                       autocomplete="off" readonly />
+
+
+                                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                            </div>
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <button type="submit" class="btn btn-success btn-lg px-5 shadow-sm">
+                                <i class="bi bi-search me-2"></i>Get Details
+                            </button>
+                            <button type="reset" class="btn btn-secondary btn-lg px-5 ms-md-3 shadow-sm">
+                                <i class="bi bi-x-circle me-2"></i>Clear
+                            </button>
+                        </div>
+
+                    </form>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <script>
+        $(function () {
+
+            $("#dobCalender").datepicker({
+
+                changeMonth: true,
+                changeYear: true,
+
+                yearRange: "1900:2009",
+
+                dateFormat: "dd/mm/yy",
+
+                maxDate: new Date(2009, 11, 31)
+
+            });
+
+        });
+    </script>
+
+    @* <script>
+        $(function () {
+            $("#dobCalender").datepicker({
+                changeMonth: true,
+                changeYear: true,
+                yearRange: "1900:+0",
+                dateFormat: "dd/mm/yy",
+                maxDate: 0
+            });
+        });
+    </script> *@
+
+    <script>
+        $(document).ready(function () {
+
+            
+
+            $("form").submit(function (e) {
+
+                var hallticket = $("#HallTicketNumber").val();
+                var dob = $("#dobCalender").val();
+
+                if (!hallticket) {
+                    toastr.error("Please enter Hall Ticket Number");
+                    e.preventDefault();
+                    return false;
+                }
+
+                if (!dob) {
+                    toastr.error("Please select Date of Birth");
+                    e.preventDefault();
+                    return false;
+                }
+
+            });
+
+        });
+    </script>
+
+}
+

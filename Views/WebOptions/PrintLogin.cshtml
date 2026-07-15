@@ -1,0 +1,253 @@
+﻿@using PVNR_VETERINARY.Models.WebOptions
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Print Web Options";
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<style>
+     .btn-search {
+        height: 48px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+
+    .details-card .card-header {
+        /* background: #198754; */
+        background: linear-gradient(135deg, #0d6efd, #084298);
+        font-size: 20px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #0d6efd, #084298);
+    }
+
+    .custom-input[readonly] {
+        background: #f8f9fa;
+        cursor: pointer;
+    }
+
+    .custom-input {
+        height: 48px;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+        .custom-input:focus {
+            box-shadow: 0 0 8px rgba(13,110,253,.25);
+            border-color: #0d6efd;
+        }
+
+    .payment-card-main {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+</style>
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg col-md-12">
+
+            <div class="card shadow-lg rounded-4 border-0 payment-card-main">
+
+                <div>
+
+                    <!-- Page Title -->
+                   
+
+                    
+        <div class="card-header text-white text-center py-3">
+            <h4 class="mb-0">Print Web Options</h4>
+        </div>
+
+                    <!-- Form -->
+                    <form asp-action="PrintLogin"
+                          asp-controller="WebOptions"
+                          method="post"
+                          class="needs-validation card-body"
+                          novalidate>
+
+                        <div class="row">
+
+                            <!-- Hall Ticket -->
+
+                            <div class="mb-3 col-md-4">
+                                <label asp-for="HallTicketNumber" class="form-label fw-bold">
+                                    <i class="bi bi-card-text me-2"></i>TG EAPCET Hall Ticket Number
+                                </label>
+
+                                <input asp-for="HallTicketNumber"
+                                       class="form-control form-control-lg shadow-sm"
+                                       placeholder="Enter Hall Ticket Number"
+                                       autocomplete="off"
+                                       maxlength="10"
+                                       oninput="this.value = this.value.replace(/[^a-zA-Z0-9]/g, '')" />
+
+                                <span asp-validation-for="HallTicketNumber" class="text-danger"></span>
+                            </div>
+
+
+                            <!-- DOB -->
+
+                            <div class="col-lg-4 col-md-6">
+
+                                <label asp-for="DateOfBirth" class="form-label fw-bold">
+                                    <i class="bi bi-calendar3 me-2"></i>
+                                    Date of Birth
+                                </label>
+
+                                <input asp-for="DateOfBirth"
+                                       id="dobCalender"
+                                       class="form-control form-control-lg shadow-sm"
+                                       placeholder="Select Date of Birth"
+                                       autocomplete="off"
+                                       readonly />
+
+                                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-lg-2">
+                                <label class="form-label fw-bold" style="visibility: hidden;">
+                                    Print
+                                </label>
+                                <button type="submit"
+                                    class="btn btn-sm  btn-success btn-lg px-5 shadow-sm btn-search">
+
+                                <i class="bi bi-printer me-2"></i>
+                                Get Print
+
+                            </button>
+                            </div>
+                            <div class="col-lg-2">
+                                <label  class="form-label fw-bold" style="visibility: hidden;">
+                                    clear
+                                </label>
+                                <button type="reset"
+                                    class="btn btn-sm btn-secondary btn-lg px-5  shadow-sm btn-search">
+
+                                <i class="bi bi-x-circle me-2"></i>
+                                Clear
+
+                            </button>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Buttons -->
+
+                        @* <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-3">
+
+                            <button type="submit"
+                                    class="btn btn-success btn-lg px-5 shadow-sm">
+
+                                <i class="bi bi-printer me-2"></i>
+                                Get Print
+
+                            </button>
+
+                            <button type="reset"
+                                    class="btn btn-secondary btn-lg px-5 ms-md-3 shadow-sm">
+
+                                <i class="bi bi-x-circle me-2"></i>
+                                Clear
+
+                            </button>
+
+                        </div> *@
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        $(document).ready(function () {
+            toastr.error("@TempData["Error"]");
+        });
+    </script>
+}
+
+@section Scripts {
+
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <!-- Date Picker -->
+
+    <script>
+        $(function () {
+
+            $("#dobCalender").datepicker({
+
+                changeMonth: true,
+                changeYear: true,
+
+                yearRange: "1900:2010",
+
+                dateFormat: "dd/mm/yy",
+
+                maxDate: new Date(2009, 11, 31)
+
+            });
+
+        });
+    </script>
+
+    @* <script>
+        $(function () {
+
+            $("#dobCalender").datepicker({
+                changeMonth: true,
+                changeYear: true,
+                yearRange: "1900:+0",
+                dateFormat: "dd/mm/yy",
+                maxDate: 0
+            });
+
+        });
+    </script> *@
+
+
+    <!-- Form Validation -->
+
+    <script>
+
+        $(document).ready(function () {
+
+            $("form").submit(function (e) {
+
+                var hallticket = $("#HallTicketNumber").val();
+                var dob = $("#dobCalender").val();
+
+                if (!hallticket) {
+                    toastr.error("Please enter Hall Ticket Number");
+                    e.preventDefault();
+                    return false;
+                }
+
+                if (!dob) {
+                    toastr.error("Please select Date of Birth");
+                    e.preventDefault();
+                    return false;
+                }
+
+            });
+
+        });
+
+    </script>
+
+}

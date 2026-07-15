@@ -1,0 +1,257 @@
+﻿@{
+    ViewBag.title = "Payment Status Page";
+}
+
+<style>
+    .receipt-card {
+        max-width: 1100px;
+        border-radius: 12px;
+    }
+
+    .form-label {
+        white-space: nowrap;
+    }
+
+    .text-success {
+        --bs-text-opacity: 1;
+        color: rgb(63 81 181) !important;
+    }
+
+    .btn-search {
+        height: 48px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+    .details-card .card-header {
+        /* background: #198754; */
+        background: linear-gradient(135deg, #0d6efd, #084298);
+        font-size: 20px;
+        font-weight: 600;
+        border: none;
+    }
+        
+    .card-header {
+        background: linear-gradient(135deg, #0d6efd, #084298);
+    }
+
+    .custom-input[readonly] {
+        background: #f8f9fa;
+        cursor: pointer;
+    }
+
+    .custom-input {
+        height: 48px;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+        .custom-input:focus {
+            box-shadow: 0 0 8px rgba(13,110,253,.25);
+            border-color: #0d6efd;
+        }
+
+    .payment-card-main {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+</style>
+
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg border-0 payment-card-main">
+
+        <div class="card-header text-white text-center py-3">
+            <h4 class="mb-0">Check Payment Status</h4>
+        </div>
+        <div class="card-body p-4">
+
+            <!-- Search Row -->
+            <div class="row align-items-end g-3">
+
+                <!-- Hallticket -->
+                <div class="col-lg-4 col-md-6">
+                    <label class="form-label fw-semibold">
+                        TG EAPCET Hall Ticket Number
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text" id="ApplicationNumber" class="form-control custom-input" maxlength="11" 
+                    oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '')"
+                           placeholder="TG EAPCET Enter Hallticket Number" />
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <label class="form-label fw-semibold">
+                        Mobile Number <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" id="mobileNumber" class="form-control custom-input" maxlength="10"
+                           placeholder="Enter Mobile Number" />
+                </div>
+                <div class="col-lg-2 col-md-12">
+                    <button class="btn btn-primary w-100 btn-search" onclick="getPaymentDetails()">
+                        @* 🔍 *@<i class="fas fa-search"></i> Get Details
+                    </button>
+                </div>
+            </div>
+            <br />
+
+
+            <div id="resultSection" style="display:none; margin-top:20px;">
+                <table class="table table-bordered text-center">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Payment Ref ID</th>
+                            <th>Status</th>
+                            <th>Amount Paid</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+    <script>
+            function getPaymentDetails() {
+
+            var ApplicationNo = $("#ApplicationNumber").val().trim();
+            var MobileNum = $("#mobileNumber").val().trim();
+
+            //  Validation
+             if (!ApplicationNo || !MobileNum) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Validation',
+                    text: 'Please enter required fields'
+                });
+                return;
+            }
+
+            if (!ApplicationNo) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Validation',
+                    text: 'Please enter Payment Reference ID'
+                });
+                return;
+            }
+             //  if(ApplicationNo.length !== 11){
+             //     Swal.fire({
+             //        icon: 'warning',
+             //        title: 'Validation',
+             //        text: 'Ininvalid Application Number format'
+             //    });
+             //    return;
+             // }
+            if (!MobileNum) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Validation',
+                    text: 'Please enter valid Mobile Number'
+                });
+                return;
+            }
+
+            //  SHOW SWEETALERT LOADER
+            Swal.fire({
+                title: 'Please wait...',
+                text: 'Fetching details...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '@Url.Action("ValidateAndRedirect", "PaymentStatus")',
+                type: 'POST',
+                data: { ApplicationNumber: ApplicationNo, MobileNumber : MobileNum},
+
+                success: function (res) {
+
+                    //  CLOSE LOADER
+                    Swal.close();
+
+                    if (res.success) {
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success',
+                            timer: 1200,
+                            showConfirmButton: false
+                        }).then(() => {
+                             bindPaymentTable(res.data);
+                        });
+
+                    } else {
+                        $("#resultSection").hide();
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: res.message
+                        });
+                    }
+                },
+
+                error: function () {
+
+                    Swal.close();
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Server Error',
+                        text: 'Something went wrong'
+                    });
+                }
+            });
+        }
+    </script>
+
+
+
+    <script>
+            function bindPaymentTable(data) {
+
+            let rows = "";
+            let count = 1;
+
+            data.forEach(item => {
+
+                let statusColor =
+                    item.paymentStatus === "SUCCESS" ? "green" :
+                    item.paymentStatus === "FAILED" ? "red" : "orange";
+
+                rows += `<tr>
+                            <td>${count++}</td>
+                            <td>${item.paymentId}</td>
+                            <td style="color:${statusColor}; font-weight:bold;">
+                                ${item.paymentStatus}
+                            </td>
+                            <td>${item.totalAmount}</td>
+                         </tr>`;
+            });
+
+            $("#paymentTableBody").html(rows);
+
+            //  Show table
+            $("#resultSection").show();
+
+        }
+    </script>
+
+
+

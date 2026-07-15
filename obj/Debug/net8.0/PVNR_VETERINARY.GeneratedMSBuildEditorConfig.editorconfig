@@ -1,0 +1,129 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = PVNR_VETERINARY
+build_property.RootNamespace = PVNR_VETERINARY
+build_property.ProjectDir = C:\Users\Vaishnaviu\Desktop\PVNR_VETERINARY\PVNR_VETERINARY\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Vaishnaviu\Desktop\PVNR_VETERINARY\PVNR_VETERINARY
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/AdmissionCorrections/AdmissionCorrections.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaXNzaW9uQ29ycmVjdGlvbnNcQWRtaXNzaW9uQ29ycmVjdGlvbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/AdmissionCorrections/CorrectionsLogin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaXNzaW9uQ29ycmVjdGlvbnNcQ29ycmVjdGlvbnNMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/AdmissionCorrections/VerifyCorrectionsOTP.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaXNzaW9uQ29ycmVjdGlvbnNcVmVyaWZ5Q29ycmVjdGlvbnNPVFAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/Admission/AdmissionPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaXNzaW9uXEFkbWlzc2lvblBhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/FailurePage/Failure.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmFpbHVyZVBhZ2VcRmFpbHVyZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/Home/ContactUs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDb250YWN0VXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/Home/HomePage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxIb21lUGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/PaymentGateway/PaymentPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudEdhdGV3YXlcUGF5bWVudFBhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/PaymentStatus/PaymentStatus.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudFN0YXR1c1xQYXltZW50U3RhdHVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/PaymentSuccess/SuccessPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudFN1Y2Nlc3NcU3VjY2Vzc1BhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/PrintAdmission/PrintAdmissionPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJpbnRBZG1pc3Npb25cUHJpbnRBZG1pc3Npb25QYWdlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/PrintReceipt/PrintReceipt.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJpbnRSZWNlaXB0XFByaW50UmVjZWlwdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/PrintReceipt/ReceiptPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJpbnRSZWNlaXB0XFJlY2VpcHRQYWdlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/Shared/_MasterLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9NYXN0ZXJMYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/WebOptions/AllotmentOrder.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViT3B0aW9uc1xBbGxvdG1lbnRPcmRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/WebOptions/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViT3B0aW9uc1xMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/WebOptions/PrintLogin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViT3B0aW9uc1xQcmludExvZ2luLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/WebOptions/PrintWebOptions.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViT3B0aW9uc1xQcmludFdlYk9wdGlvbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/WebOptions/VerifyOTP.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViT3B0aW9uc1xWZXJpZnlPVFAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/WebOptions/WebOptionsEntry.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2ViT3B0aW9uc1xXZWJPcHRpb25zRW50cnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Vaishnaviu/Desktop/PVNR_VETERINARY/PVNR_VETERINARY/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-usbweowsnt

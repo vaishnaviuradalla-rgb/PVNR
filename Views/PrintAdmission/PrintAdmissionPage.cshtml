@@ -1,0 +1,1088 @@
+﻿@model PVNR_VETERINARY.Models.PrintAdmissionModel
+
+
+@{
+    Layout = "~/Views/Shared/_MasterLayout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+
+    <meta charset="utf-8" />
+
+    <title>Print Admission Application</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="~/css/style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link href="~/css/flatpickr.min.css" rel="stylesheet" />
+    <script src="~/js/flatpickr.js"></script>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f7;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #111827;
+            /* padding: 15px; */
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* SEARCH BOX */
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #dbe4ee;
+        }
+
+        .search-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1d4ed8;
+            margin-bottom: 20px;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 200px;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            height: 42px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .search-btn {
+            height: 42px;
+            border: none;
+            border-radius: 5px;
+            background: #2563eb;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 24px;
+            width: -webkit-fill-available;
+        }
+
+            .search-btn:hover {
+                background: #1d4ed8;
+            }
+
+        /* APPLICATION */
+
+        .application-box {
+            background: white;
+            border: 2px solid #444;
+            padding: 18px;
+        }
+
+        /* .application-box {
+                background: white;
+                border: 2px solid #1d4ed8;
+                padding: 18px;
+                } */
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1d4ed8;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+            .header h1 {
+                color: #1d4ed8;
+                font-size: 24px;
+                margin-bottom: 5px;
+            }
+
+            .header h2 {
+                font-size: 18px;
+                margin-bottom: 5px;
+            }
+
+            .header p {
+                font-size: 13px;
+            }
+
+        /* SECTION */
+
+        .section-title {
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-weight: bold;
+            padding: 7px 10px;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #1d4ed8;
+            font-size: 14px;
+        }
+
+        /* DETAILS TABLE */
+
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+            .details-table td {
+                padding: 6px 8px;
+                font-size: 13px;
+                border-bottom: 1px solid #e5e7eb;
+                vertical-align: top;
+            }
+
+        .label {
+            width: 18%;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .colon {
+            width: 2%;
+            font-weight: bold;
+        }
+
+        .value {
+            width: 30%;
+            color: #374151;
+        }
+
+        /* EDUCATION TABLE */
+
+        .edu-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+            .edu-table th {
+                background: #2563eb;
+                color: white;
+                padding: 7px;
+                font-size: 12px;
+                border: 1px solid #d1d5db;
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            .edu-table td {
+                border: 1px solid #d1d5db;
+                padding: 6px;
+                text-align: center;
+                font-size: 12px;
+            }
+
+        /* SIGNATURE */
+
+        .signature-section {
+            margin-top: 45px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .signature-box {
+            width: 250px;
+            text-align: center;
+        }
+
+        .signature-line {
+            border-top: 1px solid black;
+            margin-bottom: 5px;
+            padding-top: 5px;
+        }
+
+        /* PRINT BUTTON */
+
+        .print-div {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 80px;
+        }
+
+        .print-btn {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            .print-btn:hover {
+                background: #047857;
+            }
+
+        .ph-value {
+            /* white-space: nowrap; */
+            .ph-full
+        }
+
+        .typeph-cell {
+            /*  white-space: nowrap; */
+            word-break: break-word;
+            width: 100%;
+        }
+
+        .disability-text {
+            white-space: nowrap;
+            width: 380px;
+        }
+
+        .disability-colon {
+            position: relative;
+            left: 110px;
+        }
+
+        .disability-value {
+            position: relative;
+            left: 110px;
+        }
+
+        .aggregate-text {
+            white-space: nowrap;
+            width: 420px;
+        }
+
+        .aggregate-colon {
+            position: relative;
+            left: 320px;
+        }
+
+        .aggregate-value {
+            position: relative;
+            left: 330px;
+        }
+
+       
+
+        /* PRINT */
+
+        @@media print {
+
+           .top-header,
+    .navbar,
+    .main-navbar,
+    .footer {
+        display: none !important;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .search-box,
+            .print-div {
+                display: none;
+            }
+
+            .application-box {
+                border: 2px solid #444 !important;
+                padding: 10px;
+            }
+
+            .declaration-page {
+                page-break-before: always;
+                break-before: page;
+            }
+            /* .application-box {
+                        border: none;
+                        padding: 0;
+                    } */
+            /* KEEP BLUE COLORS IN PRINT */
+
+            .edu-table th {
+                background: #2563eb !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .section-title {
+                background: #dbeafe !important;
+                color: #1d4ed8 !important;
+                border-left: 4px solid #1d4ed8 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            @@page {
+                size: A4;
+                margin: 8mm;
+            }
+        }
+    </style>
+
+    <style>
+        .application-search-box {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .application-search-header {
+            background: linear-gradient(90deg,#1e6df1,#1149a6);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .application-search-body {
+            padding: 30px;
+        }
+
+        .application-search-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 180px;
+            gap: 25px;
+            align-items: end;
+        }
+
+        .application-form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .application-input {
+            width: 100%;
+            height: 48px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 15px;
+            outline: none;
+        }
+
+            .application-input:focus {
+                border-color: #1677ff;
+            }
+
+        .application-btn {
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: 12px;
+            background: #1677ff;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .application-btn:hover {
+                background: #0f5fe0;
+            }
+
+        .disability-label {
+            white-space: nowrap;
+            width: 420px; /* increase or decrease as needed */
+        }
+
+        .declaration-text {
+            text-align: justify;
+            padding-top: 15px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .reservation-label {
+            white-space: nowrap;
+            width: 180px;
+            vertical-align: top;
+        }
+
+        .date-label {
+            white-space: nowrap;
+            width: 250px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- SEARCH -->
+        @if (Model == null)
+        {
+            <div class="application-search-box">
+
+                <div class="application-search-header">
+                    Print PVNRTVU Admission Page
+                </div>
+
+                <div class="application-search-body">
+
+                    <form method="get"
+                          asp-controller="PrintAdmission"
+                          asp-action="PrintAdmissionGet">
+
+                        <div class="application-search-grid">
+
+                            <div class="application-form-group">
+
+                                <label>
+                                    TG EAPCET Hall Ticket No.
+                                    <span style="color:red">*</span>
+                                </label>
+
+                                <input type="text"
+                                       name="EAPCET_HALL_TIC_NO"
+                                       class="application-input" autocomplete="off"
+                                       placeholder="Enter TG EAPCET Hall Ticket Number" maxlength="10" onkeypress="return /^[a-zA-Z0-9]$/.test(event.key)"
+                                       required />
+
+                            </div>
+
+                            <div class="application-form-group">
+
+                                <label>
+                                    Date of Birth
+                                    <span style="color:red">*</span>
+                                </label>
+
+                                <input asp-for="DOB"
+                                       id="dob"
+                                       class="form-control form-control-lg shadow-sm"
+                                       placeholder="Select Date of Birth"
+                                       autocomplete="off" style="padding: 23px 16px;" readonly />
+
+                            </div>
+
+                            <div>
+
+                                <button type="submit"
+                                        class="application-btn">
+
+                                    <i class="fa fa-search"></i>
+                                    Get Details
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+        }
+
+        @* @if (Model == null)
+
+        {
+
+          <div class="search-box" style="display:block;">
+
+              <div class="search-title">
+                Print Admission Application
+              </div>
+
+            <form method="get"
+                  asp-controller="PrintAdmission"
+                  asp-action="PrintAdmissionGet">
+
+                <div class="search-grid">
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            EAPCET Hall Ticket Number
+                        </label>
+
+                        <input type="text"
+                               name="EAPCET_HALL_TIC_NO"
+                               class="form-control"
+                               required />
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Date Of Birth
+                        </label>
+
+                        <input type="text"
+                               name="DOB"
+                               placeholder="dd/mm/yyyy"
+                               class="form-control"
+                               required />
+
+                    </div>
+
+                    <div>
+
+                        <button type="submit"
+                                class="search-btn">
+
+                            <i class="fa fa-search"></i>
+                            Get Details
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+          </div>
+
+        }
+ *@
+        @if (Model != null)
+        {
+
+            <div class="application-box">
+
+                <!-- HEADER -->
+
+                <div class="header">
+                    <img src="~/images/tsvu header.png" style="width: -webkit-fill-available;" />
+                    
+
+                </div>
+
+                <div style="
+        text-align:center;
+        color:red;
+        font-size:22px;
+        font-weight:bold;
+        margin-top:10px;
+        margin-bottom:15px;">
+
+                    UNDERGRADUATE ADMISSION :: 2026 - 2027
+
+                </div>
+
+
+                <!-- PERSONAL DETAILS -->
+
+                <div class="section-title">
+                    PERSONAL DETAILS
+                </div>
+
+                <table class="details-table">
+
+                    <tr>
+                        <td class="label">Candidate's Name</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.CAND_NAME</td>
+
+
+                        <td class="label">Date of Birth</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.DOB</td>
+
+
+                    </tr>
+
+                    <tr>
+                        <td class="label">Father's Name</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.FATHER_NAME</td>
+
+                        <td class="label">Mother's Name</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.MOTHER_NAME</td>
+                    </tr>
+
+                    <tr>
+
+                        <td class="label">Gender</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.GENDER</td>
+
+                        <td class="label">Aadhaar Card No.</td>
+                        <td class="colon">:</td>
+                        <td class="value">
+                            @(string.IsNullOrWhiteSpace(Model.MASKED_AADHAR_NO)
+                                                    ? "NA"
+                                                    : Model.MASKED_AADHAR_NO)
+                        </td>
+                        @* <td class="value">@Model.MASKED_AADHAR_NO</td> *@
+                    </tr>
+
+                    <tr>
+                        <td class="label">Mobile Number</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.MOBILE_NO</td>
+
+                        <td class="label">Email Id</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.EMAIL</td>
+                    </tr>
+
+                    <tr>
+                        <td class="label">Communication Address</td>
+                        <td class="colon">:</td>
+                        <td colspan="4">@Model.ADDRESS</td>
+                    </tr>
+
+                </table>
+
+                <!-- CATEGORY -->
+
+                <div class="section-title">
+                    CATEGORY DETAILS
+                </div>
+
+                <table class="details-table">
+
+                    <tr>
+                        <td class="label">Category</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.CATEGORY_NAME</td>
+
+                        <td class="label"></td>
+                        <td class="colon"></td>
+                        <td class="value"></td>
+
+                        @* <td class="label">Minority</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.MINORITY</td> *@
+                    </tr>
+
+                    @if (Model.CATEGORY_NAME == "OC")
+                    {
+                        <tr>
+                            <td class="label">EWS</td>
+                            <td class="colon">:</td>
+                            <td class="value">@Model.EWS</td>
+
+                            <td class="label">EWS Certificate No.</td>
+                            <td class="colon">:</td>
+                            <td class="value">@Model.EWS_NUMBER</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr>
+                            <td class="label">Caste Certificate No.</td>
+                            <td class="colon">:</td>
+                            <td class="value">@Model.CASTE_CERT_NO</td>
+
+                            <td class="label"></td>
+                            <td class="colon"></td>
+                            <td class="value"></td>
+                        </tr>
+                    }
+
+
+
+                    <tr>
+                        <td class="label">NCC</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.NCC</td>
+
+                        <td class="label">Sports</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.SP_GAMES</td>
+                    </tr>
+
+                    <tr>
+                        <td class="label">CAP</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.CAP</td>
+
+                        <td class="label">Applied For</td>
+                        <td class="colon">:</td>
+
+                        <td colspan="4" class="value typeph-cell">
+                            @Model.COURSE_NAME
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="label">PH</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.PH</td>
+
+                        <td class="label"></td>
+                        <td class="colon"></td>
+                        <td class="value"></td>
+                    </tr>
+
+                        @if (Model.PH == "YES" && (Model.COURSE_ID == 1 || Model.COURSE_ID == 3))
+                     {
+                        <tr>
+
+                            <td class="label disability-text">
+                                I am not Suffering from any Eligible Disability
+                            </td>
+
+                            <td class="colon disability-colon">:</td>
+
+                            <td class="value disability-value">
+                                @Model.CHECK_ELIGIBILITY_DISABILITY
+                            </td>
+
+                            <td class="label"></td>
+                            <td class="colon"></td>
+                            <td class="value"></td>
+
+                        </tr>
+                    }
+
+
+
+                    
+
+
+                </table>
+
+
+                <div class="section-title">
+                    INTERMEDIATE / EQUIVALENT DETAILS
+                </div>
+
+                <table class="details-table">
+                    <tr>
+                        <td class="label">Intermediate Hall Ticket Number</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.QUAL_EXAM_HALL_TIC_NO</td>
+
+                        <td class="label">Type of the Exam (Board)</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.QUAL_EXAM_NAME</td>
+                    </tr>
+
+                    <tr>
+                        <td class="label aggregate-text">Aggregate % of English, Physics, Chemistry and Biology (Botany & Zoology)</td>
+                        <td class="colon aggregate-colon">:</td>
+                        <td class="value aggregate-value">@Model.QUAL_EXAM_MARKS_PERCENTAGE</td>
+
+
+                        <td class="label"></td>
+                        <td class="colon"></td>
+                        <td class="value"></td>
+
+                    </tr>
+
+                </table>
+
+
+                <!-- EXAM -->
+
+                <div class="section-title">
+                    TG EAPCET DETAILS
+                    @* EDUCATIONAL DETAILS *@
+                </div>
+
+                <table class="details-table">
+
+                    <tr>
+                        <td class="label">TG EAPCET Hall Ticket Number</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.EAPCET_HALL_TIC_NO</td>
+
+
+                        <td class="label">TG EAPCET Rank</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.RANK</td>
+                    </tr>
+
+                    <tr>
+                        <td class="label">TG EAPCET Marks</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.EAPCET_MARKS</td>
+
+
+
+
+
+                        <td class="label"></td>
+                        <td class="colon"></td>
+                        <td class="value"></td>
+
+
+                    </tr>
+
+
+                </table>
+
+                <!-- EDUCATION -->
+
+                <div class="section-title">
+                    STUDY DETAILS
+                </div>
+
+                <table class="edu-table">
+
+                    <tr>
+                        <th>Class</th>
+                        <th>District</th>
+                        <th>Class</th>
+                        <th>District</th>
+                    </tr>
+
+                    <tr>
+                        <td>I</td>
+                        <td>@Model.CLASSI_STUDIED_DIST</td>
+
+                        <td>II</td>
+                        <td>@Model.CLASSII_STUDIES_DIST</td>
+                    </tr>
+
+                    <tr>
+                        <td>III</td>
+                        <td>@Model.CLASSIII_STUDIED_DIST</td>
+
+                        <td>IV</td>
+                        <td>@Model.CLASSIV_STUDIED_DIST</td>
+                    </tr>
+
+                    <tr>
+                        <td>V</td>
+                        <td>@Model.CLASSV_STUDIED_DIST</td>
+
+                        <td>VI</td>
+                        <td>@Model.CLASSVI_STUDIED_DIST</td>
+                    </tr>
+
+                    <tr>
+                        <td>VII</td>
+                        <td>@Model.CLASSVII_STUDIED_DIST</td>
+
+                        <td>VIII</td>
+                        <td>@Model.CLASSVIII_STUDIED_DIST</td>
+                    </tr>
+
+                    <tr>
+                        <td>IX</td>
+                        <td>@Model.CLASSIX_STUDIED_DIST</td>
+
+                        <td>X</td>
+                        <td>@Model.CLASSX_STUDIED_DIST</td>
+                    </tr>
+
+                    <tr>
+                        <td>Inter 1st year / Equivalent</td>
+                        <td>@Model.CLASSXI_STUDIED_DIST</td>
+
+                        <td>Inter 2nd year / Equivalent</td>
+                        <td>@Model.CLASSXII_STUDIED_DIST</td>
+                    </tr>
+
+
+
+                </table>
+
+                <table class="details-table">
+
+                    <tr>
+                        <td class="label reservation-label">Area of Reservation</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.CAND_LOCAL_AREA_NAME</td>
+
+                        <td class="label"></td>
+                        <td class="colon"></td>
+                        <td class="value"></td>
+
+
+                    </tr>
+
+                    <tr>
+                        <td class="label">Farmer Quota</td>
+                        <td class="colon">:</td>
+                        <td class="value">@Model.FARMER_QUOTA</td>
+
+                        <td class="label"></td>
+                        <td class="colon"></td>
+                        <td class="value"></td>
+                    </tr>
+                    @* <tr>
+
+                        <td class="label disability-text">
+                            I am not Suffering from any Eligible Disability
+                        </td>
+
+                        <td class="colon disability-colon">:</td>
+
+                        <td class="value disability-value">
+                            @Model.CHECK_ELIGIBILITY_DISABILITY
+                        </td>
+
+                        <td class="label"></td>
+                        <td class="colon"></td>
+                        <td class="value"></td>
+
+                    </tr> *@
+
+
+                </table>
+
+
+
+            </div>
+            <div class="declaration-page">
+                <div class="application-box">
+                    <table>
+                        <tr>
+                            <td colspan="6" class="declaration-text">
+                                <b>Declaration :</b>
+                                I hereby declare that all the information provided in this application is true and correct to the best of my knowledge and I have verified all details carefully before submission as no changes will be permitted after the application is submitted. I also understand that submission of the application form with all required documents and fee payment must be completed before the specified deadline.
+                                I understand that submission of this application does not guarantee allotment of seat.
+
+                                @* I hereby declare that all the information provided in this application is true and correct to the best of my knowledge.
+                        I understand that submission of this application does not guarantee selection,
+                        and I have been advised to verify all details carefully before submission, as no changes will be permitted after the application is submitted.
+                        I also understand that all required documents, the application form, and fee payment must be submitted before the specified deadline. *@
+                            </td>
+                        </tr>
+                    </table>
+
+                    <table class="details-table" style="margin-top:15px;">
+                        <tr>
+                            <td class="label date-label">Application Submitted Date</td>
+                            <td class="colon">:</td>
+                            <td class="value">@Convert.ToDateTime(Model.SUBMIT_DATE).ToString("dd/MM/yyyy hh:mm tt")</td>
+
+                            <td class="label"></td>
+                            <td class="colon"></td>
+                            <td class="value"></td>
+                        </tr>
+
+
+                        <tr>
+                            <td class="label date-label">Fee Paid Date</td>
+                            <td class="colon">:</td>
+                            <td class="value">@Convert.ToDateTime(Model.PAYMENT_DATE).ToString("dd/MM/yyyy hh:mm tt")</td>
+
+                            <td class="label"></td>
+                            <td class="colon"></td>
+                            <td class="value"></td>
+                        </tr>
+                        <tr>
+                            <td class="label date-label">Print Date</td>
+                            <td class="colon">:</td>
+                            <td class="value">
+                                @DateTime.Now.ToString("dd/MM/yyyy hh:mm tt")
+                            </td>
+
+                            <td class="label"></td>
+                            <td class="colon"></td>
+                            <td class="value"></td>
+                        </tr>
+                    </table>
+
+
+                </div>
+            </div>
+
+            <!-- PRINT BUTTON -->
+
+            <div class="print-div">
+
+                <button class="print-btn"
+                        onclick="window.print()">
+
+                    <i class="fa fa-print"></i>
+                    Print Application
+
+                </button>
+
+            </div>
+
+        }
+
+    </div>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    $(function () {
+
+        $("#dob").datepicker({
+
+            changeMonth: true,
+            changeYear: true,
+
+            yearRange: "1900:2009",
+
+            dateFormat: "dd/mm/yy",
+
+            maxDate: new Date(2009, 11, 31)
+
+        });
+
+    });
+</script>
+
+@* <script>
+    $(function () {
+        $("#dob").datepicker({
+            changeMonth: true,
+            changeYear: true,
+            yearRange: "1900:+0",
+            dateFormat: "dd/mm/yy",
+            maxDate: 0
+        });
+    });
+</script> *@
+
+@if (TempData["ValidationError"] != null)
+{
+    <script>
+        Swal.fire({
+            icon: 'warning',
+            title: 'Required',
+            text: '@TempData["ValidationError"]'
+        });
+    </script>
+}
+
+</html>
